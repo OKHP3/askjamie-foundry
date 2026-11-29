@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 Technology release review
+
+- Update PyYAML to 6.0.4 and record the reviewed npm 12.2.3, Mermaid 12.4.0,
+  and LibYAML 0.2.7 releases.
+
 ## 2026-11-24 BrandGuard GPT forks
 
 - Route 16 distinct GPTs into 13 organization folders, including both LEGO editions and all three Builders FirstSource editions.

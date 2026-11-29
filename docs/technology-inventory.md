@@ -42,10 +42,10 @@ above. These are dated observations, not perpetual latest-version claims.
 |---|---|---|---|
 | Python / CPython | Required CI floor `3.11`; a separate CI job follows latest stable `3.x`. Project guidance reports successful verification under `3.11.15` and `3.14.5`. This Windows audit process itself reports **3.14.0rc1**, a prerelease, and is not the stable runtime baseline. | [3.15.2](https://www.python.org/downloads/release/python-3152/), reviewed November 6; [3.11 security line 3.11.17](https://www.python.org/downloads/release/python-31117/); [3.12 security line 3.12.15](https://www.python.org/downloads/release/python-31215/) | Latest stable CI plus separately validated host migrations |
 | Python standard library | `http.server`, `sqlite3`, `json`, `zipfile`, `hashlib`, `urllib`, `unittest`, `venv`, etc. follow the interpreter | [Same Python release](https://docs.python.org/3/library/) | Update Python; no individual pip pins. HTTP server remains loopback-only. |
-| PyYAML | `6.0.3` pinned in `requirements.txt`, installed on both hosts | [6.0.3](https://pypi.org/project/PyYAML/) | Current; Dependabot PRs |
+| PyYAML | `6.0.4` pinned in `requirements.txt`; Windows and Replit previously reported `6.0.3` | [6.0.4](https://pypi.org/project/PyYAML/6.0.4/) | Dependabot PRs and compatibility CI |
 | jsonschema | `4.26.0` pinned in `requirements.txt`, installed on both hosts | [4.26.0](https://pypi.org/project/jsonschema/) | Current; Dependabot PRs |
 | SQLite | Windows Python `3.49.1`; Replit Python `3.51.1`; used by `workbench/store.py` | [3.54.1](https://sqlite.org/releaselog/3_54_1.html), reviewed October 21 | Python/host distribution, then backup/import and transaction tests |
-| LibYAML | PyYAML extension `0.2.5` observed on both hosts; `.replit` also declares unpinned `libyaml` | [0.2.5](https://github.com/yaml/libyaml/releases/tag/0.2.5) | PyYAML wheel/Nix package; declaration does not prove system library bytes |
+| LibYAML | PyYAML extension `0.2.5` observed on both hosts; `.replit` also declares unpinned `libyaml` | [0.2.7](https://github.com/yaml/libyaml/releases/tag/0.2.7), reviewed November 28 | PyYAML wheel/Nix package; declaration does not prove system library bytes |
 | OpenSSL | Windows Python `3.0.16`; Replit Python `3.6.0` (dated observations, not re-probed) | [4.1.0](https://github.com/openssl/openssl/releases/tag/openssl-4.1.0), observed October 23; [official branch releases and support dates](https://openssl-library.org/source/) | Upstream observation only. Defer any installation to Python/host distributions. The 4.1 feature release has potentially incompatible changes; no compatibility or security-impact assessment is claimed. Do not manually replace interpreter libraries. OpenSSL 4.0.3 remains supported through May 14, 2027. |
 | zlib / zlib-ng | Stable audit Python zlib `1.3.1`; prerelease Python `1.3.1.zlib-ng` compatibility string; actual zlib-ng release unknown | [zlib 1.4](https://github.com/madler/zlib/releases/tag/v1.4); [zlib-ng 2.3.3](https://github.com/zlib-ng/zlib-ng/releases/tag/2.3.3) | Python distribution; ZIP export/import tests |
 | Playwright for Python | `1.65.2` pinned in `tests/browser/requirements.txt`. The earlier Replit checkout test count was a dated observation, not a current host probe. | [1.65.2 release](https://github.com/microsoft/playwright-python/releases/tag/v1.65.2) | Require browser acceptance for the exact revision before merging. |
@@ -90,7 +90,7 @@ That freeze is evidence for that Python/OS combination, not a universal lock.
 | JSON Schema | Explicit Draft 2020-12 in both schemas | [Draft 2020-12](https://json-schema.org/specification) | Current; deliberate schema migrations |
 | TOML | `.replit` uses TOML 1.0-compatible syntax; platform parser unknown | [TOML 1.1.0](https://toml.io/en/) | Use Replit-supported syntax |
 | Markdown / GFM | Documentation/export text; renderer unpinned | [CommonMark 0.31.2](https://spec.commonmark.org/); [GFM 0.29-gfm](https://github.github.com/gfm/) | Viewer-managed; preview changed documents |
-| Mermaid | Fences in `docs/ecosystem-map.md` and `threat_model.md`; no bundled library | [12.3.0](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.3.0), reviewed November 6 | GitHub manages its renderer; its installed version was not measured |
+| Mermaid | Fences in `docs/ecosystem-map.md` and `threat_model.md`; no bundled library | [12.4.0](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.4.0), reviewed November 28 | GitHub manages its renderer; its installed version was not measured |
 | ZIP / DEFLATE | Python `zipfile` exports/backups | [Python zipfile contract](https://docs.python.org/3/library/zipfile.html) | Follows Python/zlib, verify export/restore |
 
 PDF/DOCX files are reference assets, not installed document engines. Skillz
@@ -115,7 +115,7 @@ below do not establish an earlier run's resolved SHA or embedded Node engine.
 | Nixpkgs channel | `.replit`: `stable-25_05` | [Upstream 26.05](https://nixos.org/blog/announcements/2026/nixos-2605/) |
 | Nix | Replit reports Nix 2.31.1 with Determinate Nix 3.11.2 | [Upstream stable manual 2.34.9](https://nix.dev/manual/nix/stable/); [Determinate fork v2.35.2](https://github.com/DeterminateSystems/nix/releases/tag/v2.35.2) |
 | Node.js | Replit module `nodejs-24`; Windows/Replit versions `24.13.0` / `24.11.1` were observed in the dated source inventory, not re-probed in this refresh. Actual host patch status is unknown. | [26.13.1 LTS security release](https://nodejs.org/en/blog/release/v26.13.1), reviewed November 15; [Node 24.22.2](https://nodejs.org/en/blog/release/v24.22.2) is on the separate 24.x line | Upstream recognition only; verify and update host security patches separately. |
-| npm | Windows/Replit `11.6.2` in the dated source inventory, not re-probed in this refresh; seven skill package manifests have no third-party dependencies | [12.2.2](https://github.com/npm/cli/releases/tag/v12.2.2), reviewed November 6 |
+| npm | Windows/Replit `11.6.2` in the dated source inventory, not re-probed in this refresh; seven skill package manifests have no third-party dependencies | [12.2.3](https://github.com/npm/cli/releases/tag/v12.2.3), reviewed November 28 |
 | PostgreSQL | Replit module `postgresql-16`, CLI 16.10; no application driver/import/query dependency | [18.6; 16 line 16.15](https://www.postgresql.org/docs/release/) |
 | Bash | Replit 5.2.37; post-merge and CI scripts | [5.3](https://www.gnu.org/software/bash/manual/bash.html), [patches through 020](https://ftp.gnu.org/gnu/bash/bash-5.3-patches/) |
 | Git | Windows 2.55.0.windows.5; Replit 2.50.1 | [2.55.0](https://git-scm.com/); [Windows 2.55.0.windows.5](https://github.com/git-for-windows/git/releases/tag/v2.55.0.windows.5) |
@@ -314,3 +314,20 @@ independently inspected.
 ## 2026-11-06 release watch review
 
 Scheduled runs [81](https://github.com/OKHP3/askjamie-foundry/actions/runs/42148218152) and [82](https://github.com/OKHP3/askjamie-foundry/actions/runs/42190353985) each reported six upstream changes. At that review the Node release index marked 26.13.0 as LTS and the latest stable release; both watches then used that version. Later observations are recorded in the current table. The Python 3.11 support floor, the Replit Node 24 declaration and the deployment configuration remain as recorded. Accept upstream availability only and validate Python and archive behavior in compatibility CI.
+
+## 2026-11-28 release watch review
+
+The [November 28 scheduled run](https://github.com/OKHP3/askjamie-foundry/actions/runs/46127532358)
+identified a newer PyYAML pin and three upstream releases requiring review.
+The following decisions apply to this repository.
+
+| Release | Disposition |
+|---|---|
+| [PyYAML 6.0.4](https://github.com/yaml/pyyaml/releases/tag/6.0.4) | Adopt the tested patch from Dependabot [#224](https://github.com/OKHP3/askjamie-foundry/pull/224). The release adds Python 3.15 support, retains support for this project's Python 3.11 floor and builds wheels with LibYAML 0.2.6. |
+| [npm 12.2.3](https://github.com/npm/cli/releases/tag/v12.2.3) | Record the patch for optional development tooling. |
+| [Mermaid 12.4.0](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.4.0) | Record the upstream release for the documentation diagrams. GitHub manages their renderer. |
+| [LibYAML 0.2.7](https://github.com/yaml/libyaml/releases/tag/0.2.7) | Record the upstream ABI metadata correction. Installed versions depend on the Python wheel or host package. |
+
+The release watch still requires review of newly published versions and
+reports lookup failures. Installed versions belong in the audit's environment
+report.
