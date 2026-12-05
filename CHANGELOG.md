@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-11-28 Technology release review
+
+- Update PyYAML to 6.0.4 and record the reviewed npm 12.2.3, Mermaid 12.4.0,
+  and LibYAML 0.2.7 releases.
+
+## 2026-11-24 BrandGuard GPT forks
+
+- Route 16 distinct GPTs into 13 organization folders, including both LEGO editions and all three Builders FirstSource editions.
+- Preserve the owner-editor configurations, 126 conversation starters and 226 knowledge upload entries. Verify the native skill instructions and release files against their corresponding editor records.
+
+## 2026-11-24 Legacy repository transfers
+
+- Record the 17 owner-selected Enterprise Sleuth and BrandGuard sources in their canonical folders. Each source record gives the original commit, stored Git tree and exact coverage.
+- Complete the SCHEELS source tree and historical file index. Add ten Mathews Archery project records and eight earlier versions, and verify both recorded Mathews branch comparisons against the expanded tree.
+- Support nested capability destinations and separate public legacy source receipts from ongoing capability graduation and workspace custody.
+
+## 2026-11-17: Career AI resilience evidence contract
+
+- Advance the existing career-resilience companion to draftable 0.2.0 with
+  dated source evidence, current-employment checks and explicit incomplete or
+  out-of-scope results.
+- Require each consequential recommendation to retain its dependent claims,
+  disposition, missing evidence, owner and review trigger in summaries and
+  handoffs. Preserve the historical 0.1.0 review alongside independent source
+  review and adversarial correction evidence.
+- Include six development cases and 20 discovery design queries. Career
+  prediction accuracy, live behavior and a protected holdout remain unverified.
+
 ## 2026-11-09: Interview cue-card candidate
 
 - Add a private-input, evidence-grounded interview cue-card skill and synthetic development cases.

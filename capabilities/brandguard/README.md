@@ -1,6 +1,10 @@
 # BrandGuard
 
-Public navigation for the BrandGuard capability family.
+[Original GPT configuration and starters](origin/gpt-config/2026-11-24/config.json) · [Hosted plugin and restored knowledge files](../../docs/migrations/askjamie-gpt-plugin-inventory.md#hosted-release-files)
+
+## Organization GPT forks
+
+The owner identified 16 GPTs derived from [OKHP³ BrandGuard™ by AskJamie™](https://chatgpt.com/g/g-691fa3532a588191b5b362f2fc07e8b3). Each organization folder links its original GPTs, complete editor configurations, private cloud plugins and archived releases. Builders FirstSource has three, LEGO has two, and the other eleven organizations have one each. [Complete plugin inventory](../../docs/migrations/askjamie-gpt-plugin-inventory.md#related-organization-titles)
 
 - [Builders FirstSource](builders-firstsource/README.md)
 - [LEGO](lego/README.md)
@@ -16,4 +20,13 @@ Public navigation for the BrandGuard capability family.
 - [SCHEELS](scheels/README.md)
 - [Mathews Archery](mathews-archery/README.md)
 
-Organization-specific source material and workspace records follow the [FoundRy visibility rules](../../docs/governance.md).
+## Transferred repository
+
+463 of 463 tracked files from the source main branch are here.
+
+- [Browse the original directory layout](origin/repository/)
+- [Read the source commit, tree identities, and byte counts](origin/source.json)
+- [Read the original GitHub issue and pull request records](origin/github-conversations.json)
+- [Retrieve historical file versions](origin/history/README.md)
+- [Check the GitHub workflow, job, and log inventory](origin/github/service-records-index.json)
+- [Download the GitHub service records and available logs](origin/github/service-records.zip)
