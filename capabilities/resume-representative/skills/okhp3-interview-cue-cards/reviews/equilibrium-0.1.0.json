@@ -4,9 +4,12 @@
   "review_mode": "conditional",
   "evaluation_status": "analytical",
   "artifact": {
-    "path": "../SKILL.md",
+    "path": "SKILL.md",
     "name": "okhp3-interview-cue-cards",
     "version": "0.1.0",
+    "sha256": "55ec5467eac2f4f1e17d95c7726f2249a7b2e9231ea794bf58be0d4f85c4c344"
+  },
+  "package_integrity": {
     "sha256": "7d328dd318525585f4ca784aea301f758e10b09d71cf1195e2c2d9fa4b3c7aa4",
     "file_sha256": {
       "LICENSE.md": "9f9a20b5c999d117d21e9d9d372860cf688d82e27ec70d21c9ad99fcaadc0a06",
