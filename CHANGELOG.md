@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 Technology release review
+
+- Update browser acceptance to Playwright 1.65.3 and record the reviewed
+  Node.js 26.14.0, Mermaid 12.4.1, and OpenSSL 4.1.1 releases.
+
 ## 2026-11-28 Technology release review
 
 - Update PyYAML to 6.0.4 and record the reviewed npm 12.2.3, Mermaid 12.4.0,

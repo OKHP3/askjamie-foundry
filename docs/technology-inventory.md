@@ -46,11 +46,11 @@ above. These are dated observations, not perpetual latest-version claims.
 | jsonschema | `4.26.0` pinned in `requirements.txt`, installed on both hosts | [4.26.0](https://pypi.org/project/jsonschema/) | Current; Dependabot PRs |
 | SQLite | Windows Python `3.49.1`; Replit Python `3.51.1`; used by `workbench/store.py` | [3.54.1](https://sqlite.org/releaselog/3_54_1.html), reviewed October 21 | Python/host distribution, then backup/import and transaction tests |
 | LibYAML | PyYAML extension `0.2.5` observed on both hosts; `.replit` also declares unpinned `libyaml` | [0.2.7](https://github.com/yaml/libyaml/releases/tag/0.2.7), reviewed November 28 | PyYAML wheel/Nix package; declaration does not prove system library bytes |
-| OpenSSL | Windows Python `3.0.16`; Replit Python `3.6.0` (dated observations, not re-probed) | [4.1.0](https://github.com/openssl/openssl/releases/tag/openssl-4.1.0), observed October 23; [official branch releases and support dates](https://openssl-library.org/source/) | Upstream observation only. Defer any installation to Python/host distributions. The 4.1 feature release has potentially incompatible changes; no compatibility or security-impact assessment is claimed. Do not manually replace interpreter libraries. OpenSSL 4.0.3 remains supported through May 14, 2027. |
+| OpenSSL | Windows Python `3.0.16`; Replit Python `3.6.0` (dated observations, not re-probed) | [4.1.1 security patch](https://github.com/openssl/openssl/releases/tag/openssl-4.1.1), reviewed December 6; [official branch releases and support dates](https://openssl-library.org/source/) | Python and host distributions own installation and security updates. Verify installed patch status through the relevant vendor. |
 | zlib / zlib-ng | Stable audit Python zlib `1.3.1`; prerelease Python `1.3.1.zlib-ng` compatibility string; actual zlib-ng release unknown | [zlib 1.4](https://github.com/madler/zlib/releases/tag/v1.4); [zlib-ng 2.3.3](https://github.com/zlib-ng/zlib-ng/releases/tag/2.3.3) | Python distribution; ZIP export/import tests |
-| Playwright for Python | `1.65.2` pinned in `tests/browser/requirements.txt`. The earlier Replit checkout test count was a dated observation, not a current host probe. | [1.65.2 release](https://github.com/microsoft/playwright-python/releases/tag/v1.65.2) | Require browser acceptance for the exact revision before merging. |
-| Playwright Chromium/headless shell | CI installs Chromium paired with the pinned Playwright version. The prior `1.63.0` browser revision was a dated observation. | [1.65.2 browser manifest](https://github.com/microsoft/playwright/blob/v1.65.2/packages/playwright-core/browsers.json) | Install browsers paired with Playwright; exact resolved revision is run evidence, not consumer Chrome stable. |
-| Playwright auxiliary binaries | The pinned Playwright package supplies its own browser and helper revision manifest. Firefox and WebKit are not installed by this CI workflow. | [1.65.2 browser manifest](https://github.com/microsoft/playwright/blob/v1.65.2/packages/playwright-core/browsers.json) | Managed with Playwright; revision IDs are not upstream semantic versions |
+| Playwright for Python | `1.65.3` pinned in `tests/browser/requirements.txt`. The earlier Replit checkout test count was a dated observation, not a current host probe. | [1.65.3 release](https://github.com/microsoft/playwright-python/releases/tag/v1.65.3) | Require browser acceptance for the exact revision before merging. |
+| Playwright Chromium/headless shell | CI installs Chromium paired with the pinned Playwright version. The prior `1.63.0` browser revision was a dated observation. | [1.65.3 browser manifest](https://github.com/microsoft/playwright/blob/v1.65.3/packages/playwright-core/browsers.json) | Install browsers paired with Playwright; exact resolved revision is run evidence, not consumer Chrome stable. |
+| Playwright auxiliary binaries | The pinned Playwright package supplies its own browser and helper revision manifest. Firefox and WebKit are not installed by this CI workflow. | [1.65.3 browser manifest](https://github.com/microsoft/playwright/blob/v1.65.3/packages/playwright-core/browsers.json) | Managed with Playwright; revision IDs are not upstream semantic versions |
 
 The isolated Windows audit venv was created with Python 3.12.10 and both
 existing requirements files. It is validation evidence; the default interpreter
@@ -90,7 +90,7 @@ That freeze is evidence for that Python/OS combination, not a universal lock.
 | JSON Schema | Explicit Draft 2020-12 in both schemas | [Draft 2020-12](https://json-schema.org/specification) | Current; deliberate schema migrations |
 | TOML | `.replit` uses TOML 1.0-compatible syntax; platform parser unknown | [TOML 1.1.0](https://toml.io/en/) | Use Replit-supported syntax |
 | Markdown / GFM | Documentation/export text; renderer unpinned | [CommonMark 0.31.2](https://spec.commonmark.org/); [GFM 0.29-gfm](https://github.github.com/gfm/) | Viewer-managed; preview changed documents |
-| Mermaid | Fences in `docs/ecosystem-map.md` and `threat_model.md`; no bundled library | [12.4.0](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.4.0), reviewed November 28 | GitHub manages its renderer; its installed version was not measured |
+| Mermaid | Fences in `docs/ecosystem-map.md` and `threat_model.md`; no bundled library | [12.4.1](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.4.1), reviewed December 6 | GitHub manages its renderer; its installed version was not measured |
 | ZIP / DEFLATE | Python `zipfile` exports/backups | [Python zipfile contract](https://docs.python.org/3/library/zipfile.html) | Follows Python/zlib, verify export/restore |
 
 PDF/DOCX files are reference assets, not installed document engines. Skillz
@@ -114,7 +114,7 @@ below do not establish an earlier run's resolved SHA or embedded Node engine.
 | Replit | Managed workspace, no platform pin | [Replit configuration reference](https://docs.replit.com/replit-app/configuration) |
 | Nixpkgs channel | `.replit`: `stable-25_05` | [Upstream 26.05](https://nixos.org/blog/announcements/2026/nixos-2605/) |
 | Nix | Replit reports Nix 2.31.1 with Determinate Nix 3.11.2 | [Upstream stable manual 2.34.9](https://nix.dev/manual/nix/stable/); [Determinate fork v2.35.2](https://github.com/DeterminateSystems/nix/releases/tag/v2.35.2) |
-| Node.js | Replit module `nodejs-24`; Windows/Replit versions `24.13.0` / `24.11.1` were observed in the dated source inventory, not re-probed in this refresh. Actual host patch status is unknown. | [26.13.1 LTS security release](https://nodejs.org/en/blog/release/v26.13.1), reviewed November 15; [Node 24.22.2](https://nodejs.org/en/blog/release/v24.22.2) is on the separate 24.x line | Upstream recognition only; verify and update host security patches separately. |
+| Node.js | Replit module `nodejs-24`; Windows/Replit versions `24.13.0` / `24.11.1` were observed in the dated source inventory, not re-probed in this refresh. Actual host patch status is unknown. | [26.14.0 LTS release](https://nodejs.org/en/blog/release/v26.14.0), reviewed December 6; [Node 24.22.2](https://nodejs.org/en/blog/release/v24.22.2) is on the separate 24.x line | Upstream recognition only; verify and update host security patches separately. |
 | npm | Windows/Replit `11.6.2` in the dated source inventory, not re-probed in this refresh; seven skill package manifests have no third-party dependencies | [12.2.3](https://github.com/npm/cli/releases/tag/v12.2.3), reviewed November 28 |
 | PostgreSQL | Replit module `postgresql-16`, CLI 16.10; no application driver/import/query dependency | [18.6; 16 line 16.15](https://www.postgresql.org/docs/release/) |
 | Bash | Replit 5.2.37; post-merge and CI scripts | [5.3](https://www.gnu.org/software/bash/manual/bash.html), [patches through 020](https://ftp.gnu.org/gnu/bash/bash-5.3-patches/) |
@@ -331,3 +331,15 @@ The following decisions apply to this repository.
 The release watch still requires review of newly published versions and
 reports lookup failures. Installed versions belong in the audit's environment
 report.
+
+## 2026-12-06 release watch review
+
+The [December 6 scheduled run](https://github.com/OKHP3/askjamie-foundry/actions/runs/47629762477)
+identified a browser test pin and three upstream releases requiring review.
+
+| Release | Disposition |
+|---|---|
+| [Playwright for Python 1.65.3](https://pypi.org/project/playwright/1.65.3/) | Adopt the browser test patch and run acceptance checks with the Chromium binary paired with the package. |
+| [Node.js 26.14.0](https://nodejs.org/dist/index.json) | The official index lists the release as both latest stable and LTS. Record both observations. The Replit Node 24 module declaration and installed host patch status are tracked separately. |
+| [Mermaid 12.4.1](https://github.com/mermaid-js/mermaid/releases/tag/mermaid%4012.4.1) | Record the documentation renderer release. GitHub manages rendering for Mermaid fences. |
+| [OpenSSL 4.1.1](https://github.com/openssl/openssl/releases/tag/openssl-4.1.1) | Record the upstream security patch. Python and host distributions own installed versions and security updates. |
