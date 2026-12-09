@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-09 Job description decoder
+
+- Add `okhp3-job-description-decoder` 0.1.0 to Resume Representative: a decode
+  file schema, a signal guide, an offline extraction helper with tests and a
+  synthetic fixture, and six development evals.
+- Add a fact-ledger gate case to the `okhp3-targeted-resume` (1.1.0) and
+  `okhp3-resume-generator` (0.1.1) eval sets and align their recorded versions.
+
 ## 2026-12-08 Résumé quality layer and portable names
 
 - Add three Resume Representative skills: `okhp3-resume-quality-gate`,
