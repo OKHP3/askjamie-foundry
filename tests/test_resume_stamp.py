@@ -131,6 +131,35 @@ class StampBehaviorTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("comments", result.stdout)
 
+    def test_other_custom_properties_keep_their_types_and_do_not_start_a_revision(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("resume_stamp", SCRIPT)
+        R = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(R)
+        typed = ('<property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="5" name="Reviewed">'
+                 '<vt:bool>true</vt:bool></property>')
+        R.write_custom(self.draft, {})
+        with zipfile.ZipFile(self.draft) as z:
+            parts = {i.filename: z.read(i.filename) for i in z.infolist()}
+        parts["docProps/custom.xml"] = parts["docProps/custom.xml"].replace(b"</Properties>", typed.encode() + b"</Properties>")
+        with zipfile.ZipFile(self.draft, "w") as z:
+            for name, data in parts.items():
+                z.writestr(name, data)
+        out = run("stamp", "--file", self.draft, "--record", self.record(), "--prepared", "2026-12-02")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertEqual(json.loads(out.stdout)["custom"]["Resume.Version"], "1")
+        with zipfile.ZipFile(self.draft) as z:
+            xml = z.read("docProps/custom.xml").decode("utf8")
+        self.assertIn("<vt:bool>true</vt:bool>", xml)
+        pids = re.findall(r'pid="(\d+)"', xml)
+        self.assertEqual(len(pids), len(set(pids)))
+
+    def test_missing_job_description_file_is_refused(self):
+        rec = self.record(job_description=os.path.join(self.tmp, "gone.md"))
+        result = run("stamp", "--file", self.draft, "--record", rec)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("not found", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

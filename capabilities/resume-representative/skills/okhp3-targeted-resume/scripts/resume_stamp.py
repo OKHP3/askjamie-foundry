@@ -83,14 +83,29 @@ def _clean(value, field):
 
 # ---------- custom properties (docProps/custom.xml) ----------
 
-def read_custom(path):
+def _custom_part(path):
     try:
         with zipfile.ZipFile(path) as z:
             if "docProps/custom.xml" not in z.namelist():
-                return {}
-            xml = z.read("docProps/custom.xml").decode("utf8")
+                return ""
+            return z.read("docProps/custom.xml").decode("utf8")
     except zipfile.BadZipFile:
-        return {}
+        return ""
+
+
+def _other_properties(path):
+    """Properties this tool does not own, as their original XML, so their types survive."""
+    return [m.group(0) for m in re.finditer(r'<property\b[^>]*\bname="([^"]+)"[^>]*>.*?</property>',
+                                            _custom_part(path), re.S)
+            if not m.group(1).startswith(PREFIX)]
+
+
+def read_resume_props(path):
+    return {k: v for k, v in read_custom(path).items() if k.startswith(PREFIX)}
+
+
+def read_custom(path):
+    xml = _custom_part(path)
     out = {}
     for name, body in re.findall(r'<property[^>]*name="([^"]+)"[^>]*>(.*?)</property>', xml, re.S):
         m = re.search(r">([^<]*)</vt:", body)
@@ -100,11 +115,12 @@ def read_custom(path):
     return out
 
 
-def _custom_xml(props):
-    rows = []
-    for pid, (name, value) in enumerate(sorted(props.items()), start=2):
-        rows.append(f'<property fmtid="{FMTID}" pid="{pid}" name="{escape(name, {chr(34): "&quot;"})}">'
-                    f"<vt:lpwstr>{escape(str(value))}</vt:lpwstr></property>")
+def _custom_xml(props, others=()):
+    rows = list(others) + [
+        f'<property fmtid="{FMTID}" pid="0" name="{escape(name, {chr(34): "&quot;"})}">'
+        f"<vt:lpwstr>{escape(str(value))}</vt:lpwstr></property>" for name, value in sorted(props.items())]
+    # Property IDs start at 2 and must be unique; renumber in order.
+    rows = [re.sub(r'\bpid="\d+"', f'pid="{pid}"', row, count=1) for pid, row in enumerate(rows, start=2)]
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
             '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" '
             'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">'
@@ -112,10 +128,20 @@ def _custom_xml(props):
 
 
 def write_custom(path, props):
-    """Replace this tool's Resume.* properties; keep any other custom properties."""
-    keep = {k: v for k, v in read_custom(path).items() if not k.startswith(PREFIX)}
-    keep.update(props)
+    """Replace this tool's Resume.* properties; keep every other custom property as written."""
+    others = _other_properties(path)
     tmp = path + ".stamp-tmp"
+    try:
+        _rewrite(path, tmp, props, others)
+        os.replace(tmp, path)
+    except PermissionError:
+        raise SystemExit(f"cannot write {_name(path)}: close it in Word or any other program and run again")
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
+def _rewrite(path, tmp, props, others):
     with zipfile.ZipFile(path) as src, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
         names = src.namelist()
         for item in src.infolist():
@@ -130,9 +156,9 @@ def write_custom(path, props):
                 data = data.replace(b"</Relationships>", (f'<Relationship Id="rId{max(ids) + 1}" Type="{CUSTOM_REL}" '
                                                           f'Target="docProps/custom.xml"/></Relationships>').encode())
             dst.writestr(item, data)
-        dst.writestr("docProps/custom.xml", _custom_xml(keep))
-        assert "_rels/.rels" in names
-    os.replace(tmp, path)
+        if "_rels/.rels" not in names:
+            raise SystemExit("not a Word package: _rels/.rels is missing")
+        dst.writestr("docProps/custom.xml", _custom_xml(props, others))
 
 
 # ---------- footer ----------
@@ -159,6 +185,9 @@ def _set_footer(footer, prepared):
     from docx.shared import Pt, RGBColor
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     _remove_stamp_lines(footer)
+    fresh = [q for q in footer.paragraphs]
+    fresh = fresh if len(fresh) == 1 and not fresh[0].text.strip() and not fresh[0]._p.xpath(
+        ".//w:fldChar|.//w:drawing") else []
     p = footer.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for text in (f"{FOOTER_STYLE_MARK}{human_date(prepared)}", "  ·  Page "):
@@ -169,10 +198,9 @@ def _set_footer(footer, prepared):
     for r in p.runs:
         r.font.size = Pt(8)
         r.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
-    # An empty paragraph left by a fresh footer would add a blank line.
-    for q in list(footer.paragraphs):
-        if q is not p and not q.text.strip() and not q._p.xpath(".//w:fldChar|.//w:drawing"):
-            q._p.getparent().remove(q._p)
+    # A fresh footer starts with one empty paragraph that would add a blank line.
+    for q in fresh:
+        q._p.getparent().remove(q._p)
 
 
 def stamp_footer(doc, prepared, mode):
@@ -214,7 +242,7 @@ INHERITED = {"company": "Company", "job_title": "JobTitle", "requisition_id": "R
 
 
 def build_props(record, file_path, parent, prepared, prior):
-    parent_props = read_custom(parent) if parent else {}
+    parent_props = read_resume_props(parent) if parent else {}
     earlier = {**prior, **parent_props}
     record = dict(record)
     for key, prop in INHERITED.items():
@@ -253,6 +281,8 @@ def build_props(record, file_path, parent, prepared, prior):
     history = history[-MAX_HISTORY:]
 
     jd = record.get("job_description")
+    if jd and not os.path.exists(jd):
+        raise SystemExit(f"job description file not found: {_name(jd)}")
     jd_name = _name(jd) if jd else earlier.get(PREFIX + "JobDescriptionFile", "")
     jd_sha = (sha256_file(jd) if jd and os.path.exists(jd)
               else "" if jd else earlier.get(PREFIX + "JobDescriptionSha256", ""))
@@ -282,7 +312,7 @@ def build_props(record, file_path, parent, prepared, prior):
 def stamp(file_path, record, out=None, parent=None, prepared=None, footer="all"):
     import docx
     out = out or file_path
-    prior = read_custom(file_path)
+    prior = read_resume_props(file_path)
     prepared = prepared or dt.date.today()
     props, tags, version = build_props(record, file_path, parent, prepared, prior)
     doc = docx.Document(file_path)
@@ -362,8 +392,11 @@ def to_pdf(path, out=None):
     tmp = tempfile.mkdtemp(prefix="stamp-")
     try:
         profile = "file://" + os.path.join(tmp, "lo").replace(os.sep, "/")
-        subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", "pdf",
-                        "--outdir", tmp, path], check=True, capture_output=True, timeout=180)
+        try:
+            subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", "pdf",
+                            "--outdir", tmp, path], check=True, capture_output=True, timeout=180)
+        except FileNotFoundError:
+            raise SystemExit("LibreOffice (soffice) is not on PATH; export the PDF from Word instead")
         rendered = os.path.join(tmp, os.path.splitext(os.path.basename(path))[0] + ".pdf")
         info = inspect(path)
         try:
