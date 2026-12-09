@@ -42,6 +42,15 @@ rough work-history notes. The skill draws out the candidate's contribution,
 chooses the evidence a hiring manager should see on page one, and delivers
 the draft for the candidate's review.
 
+## Template and stamp for every résumé file
+
+Every Word résumé starts from the placeholder
+[template](okhp3-targeted-resume/assets/resume-template.docx) or a best-graded
+prior version, and is stamped before review. The page gains one footer line,
+the prepared date and page numbers. Tracking values (company, title, posting,
+version, parent) go into the file's properties for search and filing, never as
+keywords. See the [stamp contract](okhp3-targeted-resume/references/stamp.md).
+
 ## Career scenario planning
 
 - Use [AI Career Resilience](okhp3-career-ai-resilience/SKILL.md) to compare AI
