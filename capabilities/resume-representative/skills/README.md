@@ -72,6 +72,15 @@ needs authorized usable controls and communication, otherwise it returns a
 user-operated workflow. Neither reference grants photo search, account upload,
 public publication, persistent camera access, or destructive file migration.
 
+## Decoding a posting
+
+- [Job Description Decoder](okhp3-job-description-decoder/SKILL.md) turns one
+  posting into a decode file: exact title and level, must-have versus preferred
+  versus implied requirements, the problem the role exists to solve, a screen
+  forecast, requirement-to-evidence mapping, gaps, red flags and a fit call.
+  Tailoring, screen simulation and interview preparation read the same file.
+  Draftable 0.1.0 with an offline helper and tests; no live benchmark.
+
 ## Résumé quality layer
 
 - [Résumé Quality Gate](okhp3-resume-quality-gate/SKILL.md) grades one draft or a
