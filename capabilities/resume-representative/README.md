@@ -76,6 +76,13 @@ remain protected. Shared contributor tooling is preserved as historical source,
 not a product entry point. New product work belongs in
 `skills/resume-representative/SKILL.md` after source and reuse rights are established.
 
+The [résumé quality layer](skills/README.md#résumé-quality-layer) adds a
+ledger-driven [quality gate](skills/okhp3-resume-quality-gate/SKILL.md),
+[corpus perfection](skills/okhp3-resume-corpus-perfection/SKILL.md) for upgrading
+existing résumés without touching originals, and an AI first-read
+[screen simulation](skills/okhp3-resume-screen-simulation/SKILL.md). Draftable
+source with analytical review.
+
 The [job screening handoff skill](skills/okhp3-job-screening-handoff/SKILL.md)
 turns screening notices into a candidate-owned checklist and preserves the last
 verified checkpoint. Its public evaluation evidence is analytical.

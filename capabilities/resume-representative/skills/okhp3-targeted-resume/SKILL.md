@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.1.0
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -67,6 +67,10 @@ Representative, not an application-submission or interview-coaching workflow.
    draft for omissions, readability, chronology, and target alignment. A
    keyword match is not proof of fit. Use plain wording, accurate qualifications,
    and the candidate's voice without guaranteeing an applicant-tracking result.
+   When the candidate keeps a fact ledger, run `okhp3-resume-quality-gate` on
+   the saved draft and do not deliver below its A threshold or with any hard
+   gate unless the candidate explicitly accepts the gap after seeing why. Start
+   from the best-graded prior version, never merely the most recent.
 5. Save the editable artifact to the user-directed location when authorized and
    the host supports it. If a formatted document is requested, render and inspect
    its pages for overflow, truncation, layout, and readability. If rendering or
