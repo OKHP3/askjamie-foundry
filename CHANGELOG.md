@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-09 Scanner-clean résumé stamp
+
+- Ship the résumé template as code only. The `.docx` copies left
+  `okhp3-targeted-resume`, `okhp3-resume-quality-gate` and
+  `okhp3-resume-corpus-perfection`; `build_resume_template.py` writes the
+  template on demand. A binary in a public package can't be read by reviewers,
+  and Cisco Skill Scanner reports it as unanalyzable, which leaves the scan
+  incomplete. A test now refuses `.docx`, `.pdf` and `.zip` files in these skills.
+- `resume_stamp.py pdf` accepts only an existing `.docx`, passes LibreOffice an
+  absolute path and builds its profile argument without string formatting, the
+  same pattern `pfct_tools.pages` uses. Cisco no longer reports
+  COMMAND_INJECTION_OS_SYSTEM on it.
+- Cross-skill links in `okhp3-resume-generator` and `okhp3-role-master-resumes`
+  drop code formatting from the link text, so NVIDIA SkillSpector no longer
+  reads the script names as missing bundle files.
+- Patch versions: targeted résumé 1.2.1, quality gate 0.2.1, corpus perfection
+  0.2.1, generator 0.1.3, role masters 0.3.1.
+
 ## 2026-12-09 Résumé template and provenance stamp
 
 - Add a placeholder résumé template (`assets/resume-template.docx`) and a stamp

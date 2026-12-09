@@ -35,7 +35,7 @@ a job title. Keys:
 
 This file carries no candidate data. Keep records and stamped files private.
 """
-import argparse, copy, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse, datetime as dt, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
 from xml.sax.saxutils import escape
 
 SCHEMA = "resume-stamp/1"
@@ -388,17 +388,21 @@ def check(path, expect_prepared=None):
 
 def to_pdf(path, out=None):
     """Render with LibreOffice and carry the stamp into the PDF's document information."""
-    out = out or os.path.splitext(path)[0] + ".pdf"
+    source = os.path.abspath(path)  # absolute, so a file name can never be read as an option
+    if not (os.path.isfile(source) and source.lower().endswith(".docx")):
+        raise SystemExit("pdf: expected an existing .docx file")
+    out = out or os.path.splitext(source)[0] + ".pdf"
     tmp = tempfile.mkdtemp(prefix="stamp-")
     try:
-        profile = "file://" + os.path.join(tmp, "lo").replace(os.sep, "/")
+        # Private LibreOffice profile in the scratch folder so parallel runs don't collide.
+        profile_arg = "-env:UserInstallation=" + pathlib.Path(tmp, "lo-profile").as_uri()
+        argv = ["soffice", profile_arg, "--headless", "--convert-to", "pdf", "--outdir", tmp, source]
         try:
-            subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", "pdf",
-                            "--outdir", tmp, path], check=True, capture_output=True, timeout=180)
+            subprocess.run(argv, check=True, capture_output=True, timeout=180, shell=False)
         except FileNotFoundError:
             raise SystemExit("LibreOffice (soffice) is not on PATH; export the PDF from Word instead")
-        rendered = os.path.join(tmp, os.path.splitext(os.path.basename(path))[0] + ".pdf")
-        info = inspect(path)
+        rendered = os.path.join(tmp, os.path.splitext(os.path.basename(source))[0] + ".pdf")
+        info = inspect(source)
         try:
             from pypdf import PdfReader, PdfWriter
             reader, writer = PdfReader(rendered), PdfWriter()

@@ -1,6 +1,6 @@
 {
   "skill_name": "okhp3-targeted-resume",
-  "skill_version": "1.2.0",
+  "skill_version": "1.2.1",
   "status": "design-ready",
   "holdout_policy": "external-required",
   "holdout_seen": true,

@@ -14,13 +14,19 @@ SKILLS = os.path.join(ROOT, "capabilities", "resume-representative", "skills")
 CANON = os.path.join(SKILLS, "okhp3-targeted-resume")
 COPIES = ("okhp3-resume-quality-gate", "okhp3-resume-corpus-perfection")
 SCRIPT = os.path.join(CANON, "scripts", "resume_stamp.py")
-TEMPLATE = os.path.join(CANON, "assets", "resume-template.docx")
+BUILDER = os.path.join(CANON, "scripts", "build_resume_template.py")
 
 try:
     import docx  # noqa: F401
     HAVE_DOCX = True
 except ImportError:
     HAVE_DOCX = False
+
+
+def build_template(folder):
+    out = os.path.join(folder, "resume-template.docx")
+    subprocess.run([sys.executable, BUILDER, "--out", out], check=True, capture_output=True)
+    return out
 
 
 def run(*args):
@@ -30,13 +36,21 @@ def run(*args):
 class StampCopiesTest(unittest.TestCase):
     def test_copies_match_the_canonical_skill(self):
         for skill in COPIES:
-            for rel in ("scripts/resume_stamp.py", "assets/resume-template.docx", "references/stamp.md"):
+            for rel in ("scripts/resume_stamp.py", "references/stamp.md"):
                 with self.subTest(skill=skill, file=rel):
                     self.assertTrue(filecmp.cmp(os.path.join(CANON, rel), os.path.join(SKILLS, skill, rel),
                                                 shallow=False))
 
+    def test_no_binary_assets_ship_with_the_stamp_skills(self):
+        for skill in ("okhp3-targeted-resume",) + COPIES:
+            for root, _, files in os.walk(os.path.join(SKILLS, skill)):
+                for name in files:
+                    with self.subTest(skill=skill, file=name):
+                        self.assertNotRegex(name, r"\.(docx|dotx|pdf|zip)$")
+
+    @unittest.skipUnless(HAVE_DOCX, "python-docx is not installed")
     def test_template_carries_placeholders_and_no_identity(self):
-        with zipfile.ZipFile(TEMPLATE) as z:
+        with zipfile.ZipFile(build_template(tempfile.mkdtemp())) as z:
             core = z.read("docProps/core.xml").decode("utf8")
             body = z.read("word/document.xml").decode("utf8")
             self.assertNotIn("docProps/custom.xml", z.namelist())
@@ -51,8 +65,7 @@ class StampBehaviorTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         self.draft = os.path.join(self.tmp, "draft.docx")
-        with open(TEMPLATE, "rb") as src, open(self.draft, "wb") as dst:
-            dst.write(src.read())
+        os.replace(build_template(self.tmp), self.draft)
         self.jd = os.path.join(self.tmp, "posting.md")
         with open(self.jd, "w") as f:
             f.write("Synthetic posting text")

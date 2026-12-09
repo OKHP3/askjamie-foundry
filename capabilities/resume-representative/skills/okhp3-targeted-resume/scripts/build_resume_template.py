@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Build the placeholder résumé template used by the résumé skills.
 
-    python3 build_resume_template.py --out ../assets/resume-template.docx
+    python3 build_resume_template.py --out resume-template.docx
+
+The template is kept as code, not as a binary file, so security scanners and
+reviewers can read every line of it. Build it once into your private résumé
+folder and reuse it.
 
 Single column, contact in the body, standard headings, no tables, text boxes or
 images, and a footer line that resume_stamp.py fills with the prepared date and
@@ -78,5 +82,5 @@ def build(out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "assets", "resume-template.docx"))
+    ap.add_argument("--out", default="resume-template.docx")
     print(build(ap.parse_args().out))

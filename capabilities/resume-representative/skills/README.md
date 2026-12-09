@@ -44,8 +44,8 @@ the draft for the candidate's review.
 
 ## Template and stamp for every résumé file
 
-Every Word résumé starts from the placeholder
-[template](okhp3-targeted-resume/assets/resume-template.docx) or a best-graded
+Every Word résumé starts from the placeholder template that
+[`build_resume_template.py`](okhp3-targeted-resume/scripts/build_resume_template.py) writes, or a best-graded
 prior version, and is stamped before review. The page gains one footer line,
 the prepared date and page numbers. Tracking values (company, title, posting,
 version, parent) go into the file's properties for search and filing, never as

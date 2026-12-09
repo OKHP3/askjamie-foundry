@@ -58,4 +58,5 @@ python3 scripts/resume_stamp.py pdf --file draft.docx
 
 `pdf` renders with LibreOffice and copies the stamp into the PDF's document
 information when `pypdf` is installed. `okhp3-targeted-resume/scripts/build_resume_template.py`
-rebuilds the placeholder template.
+writes the placeholder template. It ships as code, not as a `.docx`, because a
+binary in a skill package can't be read by reviewers or security scanners.
