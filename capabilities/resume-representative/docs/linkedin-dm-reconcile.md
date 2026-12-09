@@ -10,7 +10,7 @@ There is no host adapter or private source data in this mirror.
 | Need | Route |
 |---|---|
 | Incoming notification, intervening outbound replies, open request and next owner | [DM reconciliation](../skills/okhp3-linkedin-dm-reconcile/SKILL.md) |
-| Recruiter screen, onward presentation, employer application, disposition or authorized tracker correction | [Application-status reconciliation](../skills/okhp3-application-status-reconciliation/SKILL.md) |
+| Recruiter screen, onward presentation, employer application, disposition or authorized tracker correction | [Application-status reconciliation](../skills/okhp3-application-status-reconcile/SKILL.md) |
 | Whether claimed work satisfies a requirement or level of ownership | [Qualifying-experience audit](../skills/okhp3-qualifying-experience-audit/SKILL.md) |
 | Evidence-grounded career narrative | [Resume Representative](../skills/resume-representative/SKILL.md) |
 | A LinkedIn reply draft after context is resolved | Existing Skillz `okhp3-linkedin-message`; it is a separate drafting workflow |

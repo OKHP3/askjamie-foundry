@@ -1,5 +1,5 @@
 ---
-name: okhp3-application-submission-evidence
+name: okhp3-application-submission-proof
 description: >
   Verify the final selected résumé and exact requisition for a specific job
   application attempt. Use before handoff or to confirm a recent Submit
@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.0.0
+  version: 1.1.0
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -17,7 +17,7 @@ metadata:
   out_of_scope: "Form completion, submission, attestations, outreach, résumé drafting, and tracker reconciliation."
 ---
 
-# okhp3-application-submission-evidence
+# okhp3-application-submission-proof
 
 **OverKill Hill P³** · [overkillhill.com](https://overkillhill.com) · [github.com/OKHP3](https://github.com/OKHP3)
 

@@ -10,7 +10,7 @@
   to review existing follow-ups against Sent Items or refresh a bounded
   activity log from supplied or authorized evidence. The package can also
   guide separately authorized filing of minimal evidence by position.
-- Use [Application Status Reconciliation](okhp3-application-status-reconciliation/SKILL.md)
+- Use [Application Status Reconcile](okhp3-application-status-reconcile/SKILL.md)
   for exact applications, employer and portal dispositions, and authorized
   corrections to application records.
 
