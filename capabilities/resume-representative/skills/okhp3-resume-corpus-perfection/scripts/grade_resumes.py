@@ -322,6 +322,7 @@ def catalog(args):
             "folder": folder, "file": os.path.basename(path), "path": rel,
             "employer": folder.split("-")[0], "role": title,
             "modified": datetime.datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d"),
+            "modified_ts": st.st_mtime,  # full timestamp for ordering same-day versions
             "jd_file": os.path.relpath(jd[0], args.root) if jd else "",
             "tier": "Master" if is_master else "Gold" if os.path.normpath(path) in gold_abs else "",
             "disclosures_allowed": sorted(allowed_disclosures(folder, ledger)),
@@ -332,7 +333,7 @@ def catalog(args):
     for r in rows:
         by_folder[r["folder"]].append(r)
     for lst in by_folder.values():
-        lst.sort(key=lambda r: r["modified"], reverse=True)
+        lst.sort(key=lambda r: r["modified_ts"], reverse=True)
         for i, r in enumerate(lst):
             r["latest_in_folder"] = (i == 0)
             r["versions_in_folder"] = len(lst)
