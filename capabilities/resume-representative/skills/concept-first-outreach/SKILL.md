@@ -9,7 +9,12 @@ description: >-
   multi-contact send order, a reply playbook, and a follow-up cadence. Drafts
   only; never applies, sends, or uploads.
 metadata:
+  author: Jamie Hill (OverKill Hill P³)
   version: "1.0.0"
+  category: career-operations
+  origin: okhp3/askjamie-foundry
+  homepage: https://overkillhill.com
+  author-github: https://github.com/OKHP3
   status: "integration-candidate"
   capability: "resume-representative"
   in_scope: "Posture, research plan, concept brief rules, deliverable set, outreach sequencing, reply playbook, cadence, and risk scrub for one target organization."

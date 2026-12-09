@@ -10,7 +10,7 @@
   to review existing follow-ups against Sent Items or refresh a bounded
   activity log from supplied or authorized evidence. The package can also
   guide separately authorized filing of minimal evidence by position.
-- Use [Application Status Reconciliation](okhp3-application-status-reconciliation/SKILL.md)
+- Use [Application Status Reconcile](okhp3-application-status-reconcile/SKILL.md)
   for exact applications, employer and portal dispositions, and authorized
   corrections to application records.
 
@@ -71,3 +71,20 @@ remain open. Portrait image work needs an available editing tool. Live capture
 needs authorized usable controls and communication, otherwise it returns a
 user-operated workflow. Neither reference grants photo search, account upload,
 public publication, persistent camera access, or destructive file migration.
+
+## Résumé quality layer
+
+- [Résumé Quality Gate](okhp3-resume-quality-gate/SKILL.md) grades one draft or a
+  whole corpus against the candidate's private fact ledger and the 2026
+  two-reader format, and blocks delivery below an A or on any hard gate.
+- [Résumé Corpus Perfection](okhp3-resume-corpus-perfection/SKILL.md) writes a
+  `-PFCT` sibling beside every role-specific résumé, never editing originals,
+  then verifies hashes and number provenance.
+- [Résumé Screen Simulation](okhp3-resume-screen-simulation/SKILL.md) rehearses
+  an employer's AI first read for one résumé and one posting, without
+  impersonating any vendor or gaming a screener.
+
+Targeted Resume and Résumé Generator now call the gate before delivery when a
+ledger exists. All three packages are draftable 0.1.0 with analytical review and
+one private field observation (a 196-résumé run on 2026-12-08); no live
+benchmark, unseen holdout or native-host acceptance is claimed.

@@ -1,5 +1,5 @@
 ---
-name: okhp3-application-status-reconciliation
+name: okhp3-application-status-reconcile
 description: >
   Reconcile job application status across candidate portals, recruiter email,
   job trackers, and application records. Use to verify a staffing-agency handoff
@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.5.2
+  version: 1.6.0
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -17,7 +17,7 @@ metadata:
   out_of_scope: "Application submission, employer withdrawal, messaging, account changes, and résumé drafting."
 ---
 
-# okhp3-application-status-reconciliation
+# okhp3-application-status-reconcile
 
 **OverKill Hill P³** · [overkillhill.com](https://overkillhill.com) · [github.com/OKHP3](https://github.com/OKHP3)
 

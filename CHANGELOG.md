@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-08 Résumé quality layer and portable names
+
+- Add three Resume Representative skills: `okhp3-resume-quality-gate`,
+  `okhp3-resume-corpus-perfection` and `okhp3-resume-screen-simulation`.
+  `okhp3-targeted-resume` 1.1.0 and `okhp3-resume-generator` 0.1.1 call the gate.
+- Rename `okhp3-application-status-reconciliation` to
+  `okhp3-application-status-reconcile` (1.6.0) and
+  `okhp3-application-submission-evidence` to `okhp3-application-submission-proof`
+  (1.1.0) so both fit the 36-character portable package-name limit and can be
+  mirrored to Skillz. Behavior is unchanged; dated review records keep the old names.
+
 ## 2026-12-06 Technology release review
 
 - Update browser acceptance to Playwright 1.65.3 and record the reviewed
