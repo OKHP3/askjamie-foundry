@@ -7,7 +7,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.3.0
+  version: 0.3.1
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -72,7 +72,7 @@ claims, comparing lanes or handing a master to an application workflow.
    A renamed extension is not a DOCX conversion. Keep QA artifacts distinct from
    requested deliverables.
    Stamp each DOCX master with `okhp3-targeted-resume`'s
-   [`resume_stamp.py`](../okhp3-targeted-resume/scripts/resume_stamp.py) using
+   [resume_stamp.py](../okhp3-targeted-resume/scripts/resume_stamp.py) using
    status `master` and the lane as the job title, so tailored résumés built from
    it can name it as their parent ([stamp contract](../okhp3-targeted-resume/references/stamp.md)).
 6. **Review and hand off.** Return one edition manifest per master with its lane,

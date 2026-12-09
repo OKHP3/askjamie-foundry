@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 1.2.0
+  version: 1.2.1
   category: career-operations
   origin: okhp3/askjamie-foundry
   homepage: https://overkillhill.com
@@ -71,8 +71,9 @@ Representative, not an application-submission or interview-coaching workflow.
    the saved draft and do not deliver below its A threshold or with any hard
    gate unless the candidate explicitly accepts the gap after seeing why. Start
    from the best-graded prior version, never merely the most recent.
-5. Build a formatted résumé from [the template](assets/resume-template.docx)
-   or from the best-graded prior version, then stamp it before review with
+5. Build a formatted résumé from the placeholder template, which
+   [`build_resume_template.py`](scripts/build_resume_template.py) writes on
+   demand (it ships as code, not as a binary), or from the best-graded prior version, then stamp it before review with
    [the stamp script](scripts/resume_stamp.py). See [the stamp contract](references/stamp.md).
    The stamp adds one visible footer line on every page, the prepared date and
    page numbers, and writes organizing values (company, title as posted,

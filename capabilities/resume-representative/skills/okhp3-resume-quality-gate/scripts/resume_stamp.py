@@ -35,7 +35,7 @@ a job title. Keys:
 
 This file carries no candidate data. Keep records and stamped files private.
 """
-import argparse, copy, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse, datetime as dt, hashlib, json, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
 from xml.sax.saxutils import escape
 
 SCHEMA = "resume-stamp/1"
@@ -203,34 +203,66 @@ def _set_footer(footer, prepared):
         q._p.getparent().remove(q._p)
 
 
+def _even_pages(doc):
+    return bool(doc.settings.odd_and_even_pages_header_footer)
+
+
 def stamp_footer(doc, prepared, mode):
     if mode == "none":
         return
+    even = _even_pages(doc)
     for section in doc.sections:
         if mode == "first":
             section.different_first_page_header_footer = True
             section.first_page_footer.is_linked_to_previous = False
             _set_footer(section.first_page_footer, prepared)
             # Pages after the first keep their own footer content, minus any stamp line.
-            if not section.footer.is_linked_to_previous:
-                _remove_stamp_lines(section.footer)
+            later = [section.footer] + ([section.even_page_footer] if even else [])
+            for f in later:
+                if not f.is_linked_to_previous:
+                    _remove_stamp_lines(f)
         else:
             if section.different_first_page_header_footer:
                 _set_footer(section.first_page_footer, prepared)
             _set_footer(section.footer, prepared)
+            if even:
+                _set_footer(section.even_page_footer, prepared)
+
+
+def _active_footers(doc):
+    """(section index, kind, footer) for every footer Word actually shows."""
+    even = _even_pages(doc)
+    for i, section in enumerate(doc.sections):
+        yield i, "default", section.footer
+        if section.different_first_page_header_footer:
+            yield i, "first", section.first_page_footer
+        if even:
+            yield i, "even", section.even_page_footer
+
+
+def _stamp_lines(footer):
+    return [p.text for p in footer.paragraphs if p.text.startswith(FOOTER_STYLE_MARK)]
 
 
 def footer_text(doc):
-    texts = []
-    for section in doc.sections:
-        for f in (section.footer, section.first_page_footer):
-            for p in f.paragraphs:
-                if p.text.startswith(FOOTER_STYLE_MARK):
-                    texts.append(p.text)
-    return texts
+    return [t for _, _, f in _active_footers(doc) for t in _stamp_lines(f)]
+
+
+def footer_gaps(doc):
+    """Active footers missing the stamp line when the default footer carries it."""
+    gaps = []
+    stamped_default = {i for i, kind, f in _active_footers(doc) if kind == "default" and _stamp_lines(f)}
+    for i, kind, f in _active_footers(doc):
+        if kind == "even" and i in stamped_default and not _stamp_lines(f):
+            gaps.append(f"section {i + 1} even-page footer has no 'Prepared' line")
+    return gaps
 
 
 # ---------- stamp ----------
+
+def _norm(value):
+    return re.sub(r"\s+", " ", str(value or "")).strip().casefold()
+
 
 def _name(path):
     return re.split(r"[\\/]", str(path))[-1]
@@ -245,9 +277,16 @@ def build_props(record, file_path, parent, prepared, prior):
     parent_props = read_resume_props(parent) if parent else {}
     earlier = {**prior, **parent_props}
     record = dict(record)
+    # Posting details carry forward only for the same opening. A record that names
+    # a different company or title starts clean, and a key present in the record
+    # (even empty) is never filled from an earlier stamp.
+    same_opening = all(
+        not record.get(key) or _norm(record.get(key)) == _norm(earlier.get(PREFIX + prop))
+        for key, prop in (("company", "Company"), ("job_title", "JobTitle")))
+    inherit = earlier if same_opening else {}
     for key, prop in INHERITED.items():
-        if not record.get(key) and earlier.get(PREFIX + prop):
-            record[key] = earlier[PREFIX + prop]
+        if key not in record and inherit.get(PREFIX + prop):
+            record[key] = inherit[PREFIX + prop]
     company = _clean(record.get("company"), "company")
     title = _clean(record.get("job_title"), "job_title")
     if not (company or title):
@@ -283,9 +322,9 @@ def build_props(record, file_path, parent, prepared, prior):
     jd = record.get("job_description")
     if jd and not os.path.exists(jd):
         raise SystemExit(f"job description file not found: {_name(jd)}")
-    jd_name = _name(jd) if jd else earlier.get(PREFIX + "JobDescriptionFile", "")
-    jd_sha = (sha256_file(jd) if jd and os.path.exists(jd)
-              else "" if jd else earlier.get(PREFIX + "JobDescriptionSha256", ""))
+    keep_jd = "job_description" not in record
+    jd_name = _name(jd) if jd else (inherit.get(PREFIX + "JobDescriptionFile", "") if keep_jd else "")
+    jd_sha = sha256_file(jd) if jd else (inherit.get(PREFIX + "JobDescriptionSha256", "") if keep_jd else "")
     props = {
         PREFIX + "Stamp": SCHEMA,
         PREFIX + "Company": company,
@@ -341,9 +380,13 @@ def stamp(file_path, record, out=None, parent=None, prepared=None, footer="all")
 
 # ---------- inspect / check / pdf ----------
 
-def inspect(path):
+def docx_document(path):
     import docx
-    doc = docx.Document(path)
+    return docx.Document(path)
+
+
+def inspect(path):
+    doc = docx_document(path)
     cp = doc.core_properties
     return {
         "file": os.path.basename(path),
@@ -373,8 +416,16 @@ def check(path, expect_prepared=None):
             problems.append(f"footer date does not match Prepared {prepared}")
     if expect_prepared and prepared != expect_prepared:
         problems.append(f"Prepared is {prepared}, expected {expect_prepared}")
-    tags = [t for t in (core.get("keywords") or "").split(";") if t.strip()]
-    if len(tags) > 5 + MAX_EXTRA_TAGS:
+    problems.extend(footer_gaps(docx_document(path)))
+    # Keywords may hold only the recorded identifiers plus a few extra tags,
+    # whatever separator a keyword list uses.
+    remainder = core.get("keywords") or ""
+    known = [custom.get(PREFIX + k, "") for k in ("Company", "JobTitle", "RequisitionId", "Status")]
+    known.append("v" + custom.get(PREFIX + "Version", ""))
+    for ident in sorted((k for k in known if k and k != "v"), key=len, reverse=True):
+        remainder = remainder.replace(ident, " ")
+    extras = [t for t in re.split(r"[;,|/\n\t]+", remainder) if t.strip()]
+    if len(extras) > MAX_EXTRA_TAGS:
         problems.append("keywords field holds more than organizing tags")
     for k, v in list(custom.items()) + [("core." + k, v) for k, v in core.items() if isinstance(v, str)]:
         if k.endswith("PostingUrl"):
@@ -388,17 +439,21 @@ def check(path, expect_prepared=None):
 
 def to_pdf(path, out=None):
     """Render with LibreOffice and carry the stamp into the PDF's document information."""
-    out = out or os.path.splitext(path)[0] + ".pdf"
+    source = os.path.abspath(path)  # absolute, so a file name can never be read as an option
+    if not (os.path.isfile(source) and source.lower().endswith(".docx")):
+        raise SystemExit("pdf: expected an existing .docx file")
+    out = out or os.path.splitext(source)[0] + ".pdf"
     tmp = tempfile.mkdtemp(prefix="stamp-")
     try:
-        profile = "file://" + os.path.join(tmp, "lo").replace(os.sep, "/")
+        # Private LibreOffice profile in the scratch folder so parallel runs don't collide.
+        profile_arg = "-env:UserInstallation=" + pathlib.Path(tmp, "lo-profile").as_uri()
+        argv = ["soffice", profile_arg, "--headless", "--convert-to", "pdf", "--outdir", tmp, source]
         try:
-            subprocess.run(["soffice", f"-env:UserInstallation={profile}", "--headless", "--convert-to", "pdf",
-                            "--outdir", tmp, path], check=True, capture_output=True, timeout=180)
+            subprocess.run(argv, check=True, capture_output=True, timeout=180, shell=False)
         except FileNotFoundError:
             raise SystemExit("LibreOffice (soffice) is not on PATH; export the PDF from Word instead")
-        rendered = os.path.join(tmp, os.path.splitext(os.path.basename(path))[0] + ".pdf")
-        info = inspect(path)
+        rendered = os.path.join(tmp, os.path.splitext(os.path.basename(source))[0] + ".pdf")
+        info = inspect(source)
         try:
             from pypdf import PdfReader, PdfWriter
             reader, writer = PdfReader(rendered), PdfWriter()
