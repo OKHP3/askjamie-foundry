@@ -173,6 +173,58 @@ class StampBehaviorTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("not found", result.stderr)
 
+    def test_a_different_opening_does_not_inherit_posting_details(self):
+        run("stamp", "--file", self.draft, "--record", self.record(), "--prepared", "2026-12-02")
+        new = os.path.join(self.tmp, "newco.json")
+        with open(new, "w") as f:
+            json.dump({"company": "NewCo", "job_title": "Platform Architect"}, f)
+        reuse = os.path.join(self.tmp, "newco.docx")
+        out = run("stamp", "--file", self.draft, "--out", reuse, "--parent", self.draft, "--record", new)
+        custom = json.loads(out.stdout)["custom"]
+        self.assertEqual(custom["Resume.Company"], "NewCo")
+        for key in ("RequisitionId", "ApplicationDate", "JobDescriptionFile", "JobDescriptionSha256"):
+            self.assertNotIn("Resume." + key, custom)
+        self.assertEqual(custom["Resume.ParentFile"], "draft.docx")
+
+    def test_an_explicit_empty_value_clears_an_inherited_field(self):
+        run("stamp", "--file", self.draft, "--record", self.record(), "--prepared", "2026-12-02")
+        clear = os.path.join(self.tmp, "clear.json")
+        with open(clear, "w") as f:
+            json.dump({"requisition_id": "", "status": "draft"}, f)
+        out = run("stamp", "--file", self.draft, "--record", clear)
+        custom = json.loads(out.stdout)["custom"]
+        self.assertNotIn("Resume.RequisitionId", custom)
+        self.assertEqual(custom["Resume.Company"], "Example Corp")
+
+    def test_even_page_footer_is_stamped_and_checked(self):
+        import docx as D
+        doc = D.Document(self.draft)
+        doc.settings.odd_and_even_pages_header_footer = True
+        doc.sections[0].even_page_footer.add_paragraph("Prepared Jan 1, 2020")
+        doc.save(self.draft)
+        out = run("stamp", "--file", self.draft, "--record", self.record(), "--prepared", "2026-12-02")
+        footers = json.loads(out.stdout)["footer"]
+        self.assertEqual(len(footers), 2)
+        self.assertTrue(all("Dec 2, 2026" in f for f in footers))
+        self.assertEqual(run("check", "--file", self.draft).returncode, 0)
+        doc = D.Document(self.draft)
+        for p in list(doc.sections[0].even_page_footer.paragraphs):
+            p._p.getparent().remove(p._p)
+        doc.save(self.draft)
+        result = run("check", "--file", self.draft)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("even-page", result.stdout)
+
+    def test_check_fails_a_comma_separated_keyword_list(self):
+        run("stamp", "--file", self.draft, "--record", self.record(), "--prepared", "2026-12-02")
+        import docx as D
+        doc = D.Document(self.draft)
+        doc.core_properties.keywords = ", ".join(f"k{i}" for i in range(40))
+        doc.save(self.draft)
+        result = run("check", "--file", self.draft)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("organizing tags", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

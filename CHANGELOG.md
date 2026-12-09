@@ -15,6 +15,14 @@
 - Cross-skill links in `okhp3-resume-generator` and `okhp3-role-master-resumes`
   drop code formatting from the link text, so NVIDIA SkillSpector no longer
   reads the script names as missing bundle files.
+- Posting details (requisition, posting link, application date, saved
+  description) carry forward only when a revision is for the same opening; a
+  record that names another company or title starts clean, and an explicit
+  empty value clears an inherited field.
+- Documents with different odd and even footers get the stamp on even pages
+  too, and the check reports an even-page footer without it.
+- The check compares the keywords field with the recorded identifiers, so a
+  keyword list fails whatever separator it uses.
 - Patch versions: targeted résumé 1.2.1, quality gate 0.2.1, corpus perfection
   0.2.1, generator 0.1.3, role masters 0.3.1.
 
