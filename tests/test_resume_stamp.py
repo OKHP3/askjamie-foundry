@@ -112,6 +112,25 @@ class StampBehaviorTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("organizing tags", result.stdout)
 
+    def test_first_page_mode_leaves_no_stamp_on_later_pages(self):
+        out = run("stamp", "--file", self.draft, "--record", self.record(), "--prepared", "2026-12-02",
+                  "--footer", "first")
+        self.assertEqual(json.loads(out.stdout)["footer"], ["Prepared Dec 2, 2026  \u00b7  Page 1 of 1"])
+        self.assertEqual(run("check", "--file", self.draft).returncode, 0)
+        again = run("stamp", "--file", self.draft, "--record", self.record(), "--prepared", "2026-12-03",
+                    "--footer", "first")
+        self.assertEqual(json.loads(again.stdout)["footer"], ["Prepared Dec 3, 2026  \u00b7  Page 1 of 1"])
+
+    def test_comments_added_after_stamping_fail_the_check(self):
+        run("stamp", "--file", self.draft, "--record", self.record(), "--prepared", "2026-12-02")
+        import docx as D
+        doc = D.Document(self.draft)
+        doc.core_properties.comments = "reviewer note"
+        doc.save(self.draft)
+        result = run("check", "--file", self.draft)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("comments", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

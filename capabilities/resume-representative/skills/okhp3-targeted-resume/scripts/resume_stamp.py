@@ -149,12 +149,16 @@ def _field(paragraph, instr, placeholder):
     end = OxmlElement("w:fldChar"); end.set(qn("w:fldCharType"), "end"); run_with(end)
 
 
-def _set_footer(footer, prepared):
-    from docx.shared import Pt, RGBColor
-    from docx.enum.text import WD_ALIGN_PARAGRAPH
+def _remove_stamp_lines(footer):
     for p in list(footer.paragraphs):
         if p.text.startswith(FOOTER_STYLE_MARK):
             p._p.getparent().remove(p._p)
+
+
+def _set_footer(footer, prepared):
+    from docx.shared import Pt, RGBColor
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    _remove_stamp_lines(footer)
     p = footer.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for text in (f"{FOOTER_STYLE_MARK}{human_date(prepared)}", "  ·  Page "):
@@ -179,6 +183,9 @@ def stamp_footer(doc, prepared, mode):
             section.different_first_page_header_footer = True
             section.first_page_footer.is_linked_to_previous = False
             _set_footer(section.first_page_footer, prepared)
+            # Pages after the first keep their own footer content, minus any stamp line.
+            if not section.footer.is_linked_to_previous:
+                _remove_stamp_lines(section.footer)
         else:
             if section.different_first_page_header_footer:
                 _set_footer(section.first_page_footer, prepared)
@@ -312,6 +319,7 @@ def inspect(path):
         "file": os.path.basename(path),
         "footer": footer_text(doc),
         "core": {"title": cp.title, "subject": cp.subject, "keywords": cp.keywords, "category": cp.category,
+                 "comments": cp.comments,
                  "author": cp.author, "last_modified_by": cp.last_modified_by, "content_status": cp.content_status,
                  "version": cp.version, "revision": cp.revision,
                  "created": cp.created.isoformat() if cp.created else None,
