@@ -7,6 +7,9 @@
   synthetic fixture, and six development evals.
 - Add a fact-ledger gate case to the `okhp3-targeted-resume` (1.1.0) and
   `okhp3-resume-generator` (0.1.1) eval sets and align their recorded versions.
+- The résumé grader no longer counts a requisition or posting number as an
+  unverified claim when the target's folder or file name carries it (for example
+  a footer reading "Name | Employer 1719897"). Both grader copies.
 
 ## 2026-12-08 Résumé quality layer and portable names
 
