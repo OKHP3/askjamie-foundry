@@ -5,8 +5,15 @@ description: >-
    Use for role-specific career representation and interview practice from supplied evidence. Keep an
   individual's career facts separate from another user's materials.
 metadata:
+  author: Jamie Hill (OverKill Hill P³)
   version: "0.1.1-candidate.2"
   status: "integration-candidate"
+  category: career-operations
+  origin: okhp3/askjamie-foundry
+  homepage: https://overkillhill.com
+  author-github: https://github.com/OKHP3
+  in_scope: "Evidence-grounded resumes, cover letters, career narratives and interview practice for one represented person."
+  out_of_scope: "Fabricated credentials or titles, employer-confidential details, commitments on another person's behalf, and application submission."
 ---
 
 # Resume Representative
