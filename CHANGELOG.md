@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-09 Résumé template and provenance stamp
+
+- Add a placeholder résumé template (`assets/resume-template.docx`) and a stamp
+  script (`scripts/resume_stamp.py`) to `okhp3-targeted-resume` 1.2.0, with
+  identical copies in `okhp3-resume-quality-gate` 0.2.0 and
+  `okhp3-resume-corpus-perfection` 0.2.0. The stamp puts one visible footer line
+  on every page (prepared date and page numbers) and writes organizing values
+  into the file's properties only: company, title as posted, requisition ID,
+  posting link, the description's file name and hash, application date, status,
+  version, parent and a short history. It refuses local paths and keyword lists.
+- The quality gate requires a passing stamp before delivery without changing the
+  score. `save_pfct` stamps each perfected copy as `hindsight`, names its
+  original as parent and keeps the original's application date.
+- `okhp3-resume-generator` 0.1.2 and `okhp3-role-master-resumes` 0.3.0 point Word
+  output at the shared template and stamp (`master` status for role masters).
+- Add a stamp development case to the targeted-résumé and quality-gate evals,
+  and `tests/test_resume_stamp.py` (copy parity, template without identity,
+  footer, inheritance, path and keyword refusal).
+
 ## 2026-12-09 Job description decoder
 
 - Add `okhp3-job-description-decoder` 0.1.0 to Resume Representative: a decode
