@@ -117,6 +117,14 @@ public publication, persistent camera access, or destructive file migration.
   syntax and missing filters, saved searches and alerts, the three apply paths,
   and what Quick Apply sends. Each platform fact is labeled sourced, observed or
   unverified with a date. Draftable 0.1.0 with synthetic evals; no live benchmark.
+- [ZipRecruiter Job Board](okhp3-ziprecruiter-job-board/SKILL.md) covers the
+  profile, résumé, search and apply lanes on ZipRecruiter: one active résumé
+  that every application and the résumé database receive (swap, apply,
+  restore), profile lists that replace rather than merge, a wide search funnel
+  scored off the platform, 1-Click Apply treated as the submission, and
+  external applies the platform does not track. Every platform fact carries an
+  evidence label. Judgments route to the decoder, triage, résumé, gate, proof
+  and status packages. Draftable 0.1.0; no live-account benchmark.
 
 ## Résumé quality layer
 

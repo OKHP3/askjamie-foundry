@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "capabilities/resume-representative/skills"
 # Board packages opt in by name so a package with its own eval schema is not
 # held to this one by accident.
-NAMES = ("okhp3-snagajob-job-board",)
+NAMES = ("okhp3-snagajob-job-board", "okhp3-ziprecruiter-job-board")
 PACKAGES = [SKILLS / n for n in NAMES if (SKILLS / n / "SKILL.md").is_file()]
 PRIVATE_PATTERNS = (
     re.compile(r"notion\.so|collection://", re.I),
