@@ -45,6 +45,15 @@
   and `tests/test_resume_stamp.py` (copy parity, template without identity,
   footer, inheritance, path and keyword refusal).
 
+## 2026-12-12 Indeed job board adapter
+
+- Add `okhp3-indeed-job-board` 0.1.0 to Resume Representative: a board adapter
+  that routes Indeed profile, résumé file, saved-search and alert, Indeed Apply
+  and My Jobs work to the existing neutral packages, with hard authority gates,
+  a capability matrix, Indeed rules labeled documented, observed or unverified
+  against eleven cited help and developer pages, a board-neutral saved-search
+  method, and eight synthetic development evals.
+
 ## 2026-12-09 Job description decoder
 
 - Add `okhp3-job-description-decoder` 0.1.0 to Resume Representative: a decode

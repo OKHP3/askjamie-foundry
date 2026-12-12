@@ -90,6 +90,17 @@ public publication, persistent camera access, or destructive file migration.
   Tailoring, screen simulation and interview preparation read the same file.
   Draftable 0.1.0 with an offline helper and tests; no live benchmark.
 
+## Job boards
+
+- [Indeed Job Board](okhp3-indeed-job-board/SKILL.md) is a board adapter. It
+  routes each Indeed step (profile and preferences, the single résumé file,
+  saved searches and alerts, Indeed Apply and My Jobs) to the neutral package
+  that owns it and records Indeed's rules and traps, each labeled documented,
+  observed or unverified. It also carries a board-neutral saved-search method
+  until a shared package owns that step. Every account write, attestation and
+  Submit waits for the candidate's yes. Draftable 0.1.0 with synthetic
+  development cases; no live benchmark.
+
 ## Résumé quality layer
 
 - [Résumé Quality Gate](okhp3-resume-quality-gate/SKILL.md) grades one draft or a
