@@ -9,6 +9,16 @@
   against eleven cited help and developer pages, a board-neutral saved-search
   method, and eight synthetic development evals.
 
+## 2026-12-12 Monster job board adapter
+
+- Add `okhp3-monster-job-board` 0.1.0 to Resume Representative: one platform
+  adapter with four lanes (profile and visibility, résumé upload, search and
+  saved searches, applying), a dated platform-facts ledger that labels every
+  fact sourced, observed or unverified, search recipes, an apply-path guide and
+  eight synthetic development evals. It routes the career work to the existing
+  skills and keeps every upload, alert, application and attestation behind the
+  user's yes.
+
 ## 2026-12-12 Snagajob job-board adapter
 
 - Add `okhp3-snagajob-job-board` 0.1.0 to Resume Representative. It covers
