@@ -12,6 +12,20 @@
   copying them. Synthetic cases only, marked not-run. Release note:
   `capabilities/resume-representative/docs/linkedin-job-search-skills-2026-12-12.md`.
 
+## 2026-12-12 Snagajob job-board adapter
+
+- Add `okhp3-snagajob-job-board` 0.1.0 to Resume Representative. It covers
+  profile setup, the board résumé, calibrated search, read-only scheduled scans
+  and supervised applying on Snagajob, and routes the method to the existing
+  Career Canon packages. Snagajob facts are dated and labeled by evidence
+  (public page, partner docs, connector observation, unknown). A board-neutral
+  calibration probe set and a search criteria template ship with it.
+- Add `tests/test_job_board_packages.py`, a structural gate for job-board
+  packages that opt in by name (Snagajob first): metadata, links, JSON, no em dashes, no private
+  identifiers, truthful not-run evaluation status.
+- Evidence: eight synthetic development cases (not run) and structural tests only. No
+  live benchmark, unseen holdout or native-host acceptance.
+
 ## 2026-12-09 Scanner-clean résumé stamp
 
 - Ship the résumé template as code only. The `.docx` copies left
