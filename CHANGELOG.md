@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-12 ZipRecruiter job board
+
+- Add `okhp3-ziprecruiter-job-board` 0.1.0 to Resume Representative: one
+  package with profile, résumé, search and apply lanes for ZipRecruiter,
+  usable through the platform's connector, website or app.
+- References: platform facts with evidence labels (help center articles read
+  2026-12-12, connector tool contract, a recorded signed-out search test, and
+  marked inferences), connector rules with a per-tool gate table, and a
+  placeholder search criteria file.
+- The apply lane carries the authority rule: drafting is not permission;
+  upload, profile change, consent, attestation, submit and employer contact
+  each need the candidate's yes for that opening and action; the exact opening
+  and file are confirmed before submit and proof is recorded.
+- Twelve synthetic development cases (not run) in the job-board eval schema;
+  `tests/test_job_board_packages.py` now gates this package too. No unseen
+  holdout or live-account run.
+
+## 2026-12-12 Monster job board adapter
+
+- Add `okhp3-monster-job-board` 0.1.0 to Resume Representative: one platform
+  adapter with four lanes (profile and visibility, résumé upload, search and
+  saved searches, applying), a dated platform-facts ledger that labels every
+  fact sourced, observed or unverified, search recipes, an apply-path guide and
+  eight synthetic development evals. It routes the career work to the existing
+  skills and keeps every upload, alert, application and attestation behind the
+  user's yes.
+
 ## 2026-12-12 Snagajob job-board adapter
 
 - Add `okhp3-snagajob-job-board` 0.1.0 to Resume Representative. It covers
