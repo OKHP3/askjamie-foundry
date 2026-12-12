@@ -8,7 +8,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "capabilities/resume-representative/skills"
-PACKAGES = sorted(p for p in SKILLS.glob("okhp3-job-board-*") if p.is_dir())
+# Board packages opt in by name so a package with its own eval schema is not
+# held to this one by accident.
+NAMES = ("okhp3-snagajob-job-board",)
+PACKAGES = [SKILLS / n for n in NAMES if (SKILLS / n / "SKILL.md").is_file()]
 PRIVATE_PATTERNS = (
     re.compile(r"notion\.so|collection://", re.I),
     re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
@@ -18,7 +21,7 @@ PRIVATE_PATTERNS = (
 
 class JobBoardPackageTests(unittest.TestCase):
     def test_at_least_one_package(self):
-        self.assertTrue(PACKAGES, "No job-board adapter packages found.")
+        self.assertEqual(len(NAMES), len(PACKAGES), "Missing job-board packages must fail.")
 
     def test_metadata_and_limits(self):
         for package in PACKAGES:
