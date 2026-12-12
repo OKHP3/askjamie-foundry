@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-12 ADR-0005 Custom GPT embedding boundary
+
+- Add `docs/adr/0005-custom-gpt-embedding-boundary.md`, preserved from a
+  private capture dated 2026-06-14: Custom GPTs are link-out launch targets,
+  not embeddable widgets; owned-domain assistants are separate API-backed
+  products, and the API-proxy component stays a recommendation with no build
+  decision. The ADR index now lists ADR-0004 and ADR-0005 in its table.
+
 ## 2026-12-12 Indeed job board adapter
 
 - Add `okhp3-indeed-job-board` 0.1.0 to Resume Representative: a board adapter

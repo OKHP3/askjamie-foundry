@@ -10,6 +10,8 @@ governance relay. Maintained under the `architecture-decision-records` Agent Ski
 | [0001](0001-relay-repository-pattern.md) | Relay Repository Pattern | Accepted | 2026-06-04 |
 | [0002](0002-agents-md-as-ai-context-file.md) | AGENTS.md as Primary AI Context File | Accepted | 2026-06-23 |
 | [0003](0003-uppercase-skill-md-naming.md) | UPPERCASE SKILL.md and README.md Naming Convention | Accepted | 2026-06-23 |
+| [0004](0004-local-capability-workbench.md) | Local capability-building workbench | Accepted | 2026-09-07 |
+| [0005](0005-custom-gpt-embedding-boundary.md) | Custom GPT Embedding Boundary | Accepted | 2026-06-14 |
 
 ## Creating a New ADR
 
@@ -31,4 +33,3 @@ governance relay. Maintained under the `architecture-decision-records` Agent Ski
 - [`AGENTS.md`](../../AGENTS.md) — AI context file referencing key decisions
 - [`CHANGELOG.md`](../../CHANGELOG.md) — version history
 
-- [ADR-0004: Local capability-building workbench](0004-local-capability-workbench.md): owner-authorized runtime extension.
