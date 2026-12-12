@@ -90,8 +90,15 @@ public publication, persistent camera access, or destructive file migration.
   Tailoring, screen simulation and interview preparation read the same file.
   Draftable 0.1.0 with an offline helper and tests; no live benchmark.
 
-## Job boards
+## Working on one job board
 
+- [Snagajob Job Board](okhp3-snagajob-job-board/SKILL.md) runs profile setup,
+  board résumé choice, calibrated search, read-only scheduled scans and
+  supervised applying on Snagajob, routing each method step to the packages
+  above. Snagajob facts are dated and evidence-labeled; its board calibration
+  probes are board-neutral and reusable on any board. Every upload, answer,
+  attestation and submit waits for the candidate's yes for that opening.
+  Draftable 0.1.0 with synthetic evals; no live benchmark.
 - [Indeed Job Board](okhp3-indeed-job-board/SKILL.md) is a board adapter. It
   routes each Indeed step (profile and preferences, the single résumé file,
   saved searches and alerts, Indeed Apply and My Jobs) to the neutral package

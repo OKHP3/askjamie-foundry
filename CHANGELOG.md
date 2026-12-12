@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-12 Indeed job board adapter
+
+- Add `okhp3-indeed-job-board` 0.1.0 to Resume Representative: a board adapter
+  that routes Indeed profile, résumé file, saved-search and alert, Indeed Apply
+  and My Jobs work to the existing neutral packages, with hard authority gates,
+  a capability matrix, Indeed rules labeled documented, observed or unverified
+  against eleven cited help and developer pages, a board-neutral saved-search
+  method, and eight synthetic development evals.
+
+## 2026-12-12 Snagajob job-board adapter
+
+- Add `okhp3-snagajob-job-board` 0.1.0 to Resume Representative. It covers
+  profile setup, the board résumé, calibrated search, read-only scheduled scans
+  and supervised applying on Snagajob, and routes the method to the existing
+  Career Canon packages. Snagajob facts are dated and labeled by evidence
+  (public page, partner docs, connector observation, unknown). A board-neutral
+  calibration probe set and a search criteria template ship with it.
+- Add `tests/test_job_board_packages.py`, a structural gate for job-board
+  packages that opt in by name (Snagajob first): metadata, links, JSON, no em dashes, no private
+  identifiers, truthful not-run evaluation status.
+- Evidence: eight synthetic development cases (not run) and structural tests only. No
+  live benchmark, unseen holdout or native-host acceptance.
+
 ## 2026-12-09 Scanner-clean résumé stamp
 
 - Ship the résumé template as code only. The `.docx` copies left
@@ -44,15 +67,6 @@
 - Add a stamp development case to the targeted-résumé and quality-gate evals,
   and `tests/test_resume_stamp.py` (copy parity, template without identity,
   footer, inheritance, path and keyword refusal).
-
-## 2026-12-12 Indeed job board adapter
-
-- Add `okhp3-indeed-job-board` 0.1.0 to Resume Representative: a board adapter
-  that routes Indeed profile, résumé file, saved-search and alert, Indeed Apply
-  and My Jobs work to the existing neutral packages, with hard authority gates,
-  a capability matrix, Indeed rules labeled documented, observed or unverified
-  against eleven cited help and developer pages, a board-neutral saved-search
-  method, and eight synthetic development evals.
 
 ## 2026-12-09 Job description decoder
 
