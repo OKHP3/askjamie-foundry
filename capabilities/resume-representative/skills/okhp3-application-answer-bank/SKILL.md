@@ -81,9 +81,11 @@ résumé claims belongs to `okhp3-career-evidence-canon`.
    new question, store it with source (their message), date, scope (all
    forms, this employer, this kind of role) and class. Do not store their
    answer to a never-stored item.
-7. **Return the mapping.** Give the form's questions with the proposed
-   answer, the class, the bank entry used and the action needed (none,
-   confirm, candidate types, ask).
+7. **Verify, then return the mapping.** Before returning, check every
+   proposed answer against its entry's class rule and date; fix and re-check
+   until none fails. Give the form's questions with the proposed answer, the
+   class, the bank entry used and the action needed (none, confirm, candidate
+   types, ask).
 
 ## Output
 
