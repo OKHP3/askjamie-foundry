@@ -19,6 +19,19 @@ supervised use. This reference provides the pinned source for separate
 installation on a compatible client. Source access, destination permissions,
 and user authorization are checked at runtime.
 
+## LinkedIn job search
+
+1. [LinkedIn Candidate Profile](okhp3-linkedin-candidate-profile/SKILL.md)
+   aligns search criteria, the profile and master résumés, and returns a
+   field-level change list for approval.
+2. [LinkedIn Job Search](okhp3-linkedin-job-search/SKILL.md) writes search and
+   alert specs and turns alert emails into a deduplicated, source-verified
+   lead list keyed by job ID. Rank with saved-opportunity triage.
+3. [LinkedIn Application Route](okhp3-linkedin-application-route/SKILL.md)
+   classifies Easy Apply versus company-site applies, stops at the review
+   screen, and reads LinkedIn's Applied label correctly. Gates, completion and
+   proof stay with their packages.
+
 ## Career reference and coaching
 
 1. Existing [source intake](okhp3-career-source-intake/SKILL.md) and
