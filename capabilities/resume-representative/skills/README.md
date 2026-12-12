@@ -90,6 +90,19 @@ public publication, persistent camera access, or destructive file migration.
   Tailoring, screen simulation and interview preparation read the same file.
   Draftable 0.1.0 with an offline helper and tests; no live benchmark.
 
+## Job-board adapters
+
+- [Snagajob](okhp3-job-board-snagajob/SKILL.md) runs profile setup, board
+  résumé choice, calibrated search, read-only scheduled scans and supervised
+  applying on Snagajob. The method routes to the packages above; Snagajob
+  specifics sit in a dated, evidence-labeled facts file, and a board-neutral
+  calibration probe set can be reused on any other board. Every upload,
+  answer, attestation and submit waits for the candidate's yes for that
+  opening. Draftable 0.1.0 with synthetic cases only.
+
+Other boards follow the same shape: one `okhp3-job-board-<board>` package
+each, reusing the calibration probes and keeping board facts in that package.
+
 ## Résumé quality layer
 
 - [Résumé Quality Gate](okhp3-resume-quality-gate/SKILL.md) grades one draft or a
