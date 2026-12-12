@@ -13,7 +13,23 @@
   upload, profile change, consent, attestation, submit and employer contact
   each need the candidate's yes for that opening and action; the exact opening
   and file are confirmed before submit and proof is recorded.
-- Twelve development evals. No unseen holdout or live-account run.
+- Twelve synthetic development cases (not run) in the job-board eval schema;
+  `tests/test_job_board_packages.py` now gates this package too. No unseen
+  holdout or live-account run.
+
+## 2026-12-12 Snagajob job-board adapter
+
+- Add `okhp3-snagajob-job-board` 0.1.0 to Resume Representative. It covers
+  profile setup, the board résumé, calibrated search, read-only scheduled scans
+  and supervised applying on Snagajob, and routes the method to the existing
+  Career Canon packages. Snagajob facts are dated and labeled by evidence
+  (public page, partner docs, connector observation, unknown). A board-neutral
+  calibration probe set and a search criteria template ship with it.
+- Add `tests/test_job_board_packages.py`, a structural gate for job-board
+  packages that opt in by name (Snagajob first): metadata, links, JSON, no em dashes, no private
+  identifiers, truthful not-run evaluation status.
+- Evidence: eight synthetic development cases (not run) and structural tests only. No
+  live benchmark, unseen holdout or native-host acceptance.
 
 ## 2026-12-09 Scanner-clean résumé stamp
 

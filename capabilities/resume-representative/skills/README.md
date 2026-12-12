@@ -90,8 +90,15 @@ public publication, persistent camera access, or destructive file migration.
   Tailoring, screen simulation and interview preparation read the same file.
   Draftable 0.1.0 with an offline helper and tests; no live benchmark.
 
-## Working a job board
+## Working on one job board
 
+- [Snagajob Job Board](okhp3-snagajob-job-board/SKILL.md) runs profile setup,
+  board résumé choice, calibrated search, read-only scheduled scans and
+  supervised applying on Snagajob, routing each method step to the packages
+  above. Snagajob facts are dated and evidence-labeled; its board calibration
+  probes are board-neutral and reusable on any board. Every upload, answer,
+  attestation and submit waits for the candidate's yes for that opening.
+  Draftable 0.1.0 with synthetic evals; no live benchmark.
 - [ZipRecruiter Job Board](okhp3-ziprecruiter-job-board/SKILL.md) covers the
   profile, résumé, search and apply lanes on ZipRecruiter: one active résumé
   that every application and the résumé database receive (swap, apply,
