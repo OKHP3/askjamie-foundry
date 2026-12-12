@@ -134,6 +134,30 @@ public publication, persistent camera access, or destructive file migration.
   evidence label. Judgments route to the decoder, triage, résumé, gate, proof
   and status packages. Draftable 0.1.0; no live-account benchmark.
 
+## Direct-apply channel
+
+For roles found through job alerts and applied to on the employer's own portal,
+or brought by a staffing agency.
+
+- [Posting Verification](okhp3-posting-verification/SKILL.md) confirms one
+  opening at the employer's own source before any effort: board-to-employer
+  title crosswalk, liveness, location and arrangement from the employer page,
+  hard-constraint screen, tracker precheck and a dated posting capture.
+- [Agency Representation Gate](okhp3-agency-representation-gate/SKILL.md)
+  screens a third-party recruiter's role, keeps a written no-submission line
+  in every reply, normalizes pay basis, checks for duplicate representation
+  and returns a decision memo; the candidate decides and sends.
+- [Application Answer Bank](okhp3-application-answer-bank/SKILL.md) keeps the
+  candidate's own answers to recurring form questions with source, date and a
+  sensitivity class, maps each new form to it, and leaves attestations,
+  self-identification and pay to the candidate.
+
+[Job Application Completion](okhp3-job-application-completion/SKILL.md) 0.3.0
+adds a portal-patterns reference (per-tenant accounts, sign-in methods, entry
+paths, saved drafts, uploads, handoffs, quick-apply routes) and four cases. The
+three new packages are draftable 0.1.0 with analytical review only; no live
+benchmark, unseen holdout or native-host acceptance is claimed.
+
 ## Résumé quality layer
 
 - [Résumé Quality Gate](okhp3-resume-quality-gate/SKILL.md) grades one draft or a

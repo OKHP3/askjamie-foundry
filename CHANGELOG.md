@@ -62,6 +62,22 @@
 - Evidence: eight synthetic development cases (not run) and structural tests only. No
   live benchmark, unseen holdout or native-host acceptance.
 
+## 2026-12-12 Direct-apply career skills
+
+- Add three draftable 0.1.0 packages to Resume Representative, drawn from
+  lessons in a live direct-apply search and written vendor-neutral:
+  `okhp3-posting-verification` (confirm the opening at the employer's source
+  before tailoring or applying), `okhp3-agency-representation-gate` (screen a
+  third-party recruiter's role and control who may submit the candidate) and
+  `okhp3-application-answer-bank` (the candidate's own answers to recurring
+  form questions, with sensitivity classes).
+- `okhp3-job-application-completion` 0.3.0: a portal-patterns reference and
+  development cases A9 to A12 (closed requisition behind a saved draft,
+  unknown sign-in identity, placeholder upload names, quick-apply versus
+  portal routes). The 0.2.0 benchmark files stay as the record of that release.
+- `tests/test_direct_apply_packages.py` adds structural gates for the three
+  new packages.
+
 ## 2026-12-09 Scanner-clean résumé stamp
 
 - Ship the résumé template as code only. The `.docx` copies left
