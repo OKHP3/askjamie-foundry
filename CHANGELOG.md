@@ -9,6 +9,18 @@
   against eleven cited help and developer pages, a board-neutral saved-search
   method, and eight synthetic development evals.
 
+## 2026-12-12 LinkedIn job-search skills
+
+- Add three LinkedIn packages to Resume Representative, all 0.1.0:
+  `okhp3-linkedin-candidate-profile` (criteria, profile and master-résumé
+  alignment, Open to Work mapping), `okhp3-linkedin-job-search` (search and
+  alert specs, alert-email intake, job-ID identity, verification at the
+  employer) and `okhp3-linkedin-application-route` (Easy Apply versus
+  company-site, stop at review, what the Applied label proves). They route to
+  the shared career packages and to Skillz LinkedIn browser ops rather than
+  copying them. Synthetic cases only, marked not-run. Release note:
+  `capabilities/resume-representative/docs/linkedin-job-search-skills-2026-12-12.md`.
+
 ## 2026-12-12 ZipRecruiter job board
 
 - Add `okhp3-ziprecruiter-job-board` 0.1.0 to Resume Representative: one
