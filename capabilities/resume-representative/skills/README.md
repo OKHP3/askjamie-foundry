@@ -90,6 +90,14 @@ public publication, persistent camera access, or destructive file migration.
   Tailoring, screen simulation and interview preparation read the same file.
   Draftable 0.1.0 with an offline helper and tests; no live benchmark.
 
+## Working on one job board
+
+- [Monster Job Board](okhp3-monster-job-board/SKILL.md) adapts the career
+  skills to Monster: which account, résumé visibility, upload format, query
+  syntax and missing filters, saved searches and alerts, the three apply paths,
+  and what Quick Apply sends. Each platform fact is labeled sourced, observed or
+  unverified with a date. Draftable 0.1.0 with synthetic evals; no live benchmark.
+
 ## Résumé quality layer
 
 - [Résumé Quality Gate](okhp3-resume-quality-gate/SKILL.md) grades one draft or a
