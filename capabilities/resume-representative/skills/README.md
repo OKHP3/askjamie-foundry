@@ -99,6 +99,11 @@ public publication, persistent camera access, or destructive file migration.
   probes are board-neutral and reusable on any board. Every upload, answer,
   attestation and submit waits for the candidate's yes for that opening.
   Draftable 0.1.0 with synthetic evals; no live benchmark.
+- [Monster Job Board](okhp3-monster-job-board/SKILL.md) adapts the career
+  skills to Monster: which account, résumé visibility, upload format, query
+  syntax and missing filters, saved searches and alerts, the three apply paths,
+  and what Quick Apply sends. Each platform fact is labeled sourced, observed or
+  unverified with a date. Draftable 0.1.0 with synthetic evals; no live benchmark.
 - [ZipRecruiter Job Board](okhp3-ziprecruiter-job-board/SKILL.md) covers the
   profile, résumé, search and apply lanes on ZipRecruiter: one active résumé
   that every application and the résumé database receive (swap, apply,
