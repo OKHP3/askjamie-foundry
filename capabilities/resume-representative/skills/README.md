@@ -112,6 +112,14 @@ public publication, persistent camera access, or destructive file migration.
   probes are board-neutral and reusable on any board. Every upload, answer,
   attestation and submit waits for the candidate's yes for that opening.
   Draftable 0.1.0 with synthetic evals; no live benchmark.
+- [Indeed Job Board](okhp3-indeed-job-board/SKILL.md) is a board adapter. It
+  routes each Indeed step (profile and preferences, the single résumé file,
+  saved searches and alerts, Indeed Apply and My Jobs) to the neutral package
+  that owns it and records Indeed's rules and traps, each labeled documented,
+  observed or unverified. It also carries a board-neutral saved-search method
+  until a shared package owns that step. Every account write, attestation and
+  Submit waits for the candidate's yes. Draftable 0.1.0 with synthetic
+  development cases; no live benchmark.
 - [Monster Job Board](okhp3-monster-job-board/SKILL.md) adapts the career
   skills to Monster: which account, résumé visibility, upload format, query
   syntax and missing filters, saved searches and alerts, the three apply paths,

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-12 Indeed job board adapter
+
+- Add `okhp3-indeed-job-board` 0.1.0 to Resume Representative: a board adapter
+  that routes Indeed profile, résumé file, saved-search and alert, Indeed Apply
+  and My Jobs work to the existing neutral packages, with hard authority gates,
+  a capability matrix, Indeed rules labeled documented, observed or unverified
+  against eleven cited help and developer pages, a board-neutral saved-search
+  method, and eight synthetic development evals.
+
 ## 2026-12-12 LinkedIn job-search skills
 
 - Add three LinkedIn packages to Resume Representative, all 0.1.0:

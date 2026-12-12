@@ -47,6 +47,8 @@ The [career workflow skill map](docs/career-workflow-skills.md) explains the
 reusable methods, existing package owners and evidence limits.
 
 - [Saved-opportunity triage](skills/okhp3-saved-opportunity-triage/SKILL.md)
+- [Indeed Job Board](skills/okhp3-indeed-job-board/SKILL.md): an Indeed adapter
+  over the neutral profile, résumé, search, apply and tracking packages.
 - [Work Search Evidence](skills/okhp3-work-search-evidence/SKILL.md): actual dated
   activity records, with program counting reviewed separately.
 - [Career Artifact Audit](skills/okhp3-career-artifact-audit/SKILL.md): read-only
