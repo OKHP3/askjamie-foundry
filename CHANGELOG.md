@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-12 ZipRecruiter job board
+
+- Add `okhp3-ziprecruiter-job-board` 0.1.0 to Resume Representative: one
+  package with profile, résumé, search and apply lanes for ZipRecruiter,
+  usable through the platform's connector, website or app.
+- References: platform facts with evidence labels (help center articles read
+  2026-12-12, connector tool contract, a recorded signed-out search test, and
+  marked inferences), connector rules with a per-tool gate table, and a
+  placeholder search criteria file.
+- The apply lane carries the authority rule: drafting is not permission;
+  upload, profile change, consent, attestation, submit and employer contact
+  each need the candidate's yes for that opening and action; the exact opening
+  and file are confirmed before submit and proof is recorded.
+- Twelve development evals. No unseen holdout or live-account run.
+
 ## 2026-12-09 Scanner-clean résumé stamp
 
 - Ship the résumé template as code only. The `.docx` copies left
