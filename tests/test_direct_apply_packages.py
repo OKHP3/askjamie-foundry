@@ -8,17 +8,18 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "capabilities/resume-representative/skills"
-NAMES = (
-    "okhp3-posting-verification",
-    "okhp3-agency-representation-gate",
-    "okhp3-application-answer-bank",
-)
+VERSIONS = {
+    "okhp3-posting-verification": "0.1.0",
+    "okhp3-agency-representation-gate": "0.1.0",
+    "okhp3-application-answer-bank": "0.2.0",
+    "okhp3-shared-application-files": "0.1.0",
+}
 LICENSE_SOURCE = SKILLS / "okhp3-job-description-decoder/LICENSE.md"
 
 
 class DirectApplyPackageTests(unittest.TestCase):
     def test_metadata(self):
-        for name in NAMES:
+        for name in VERSIONS:
             package = SKILLS / name
             with self.subTest(package=name):
                 text = (package / "SKILL.md").read_text(encoding="utf-8")
@@ -30,7 +31,7 @@ class DirectApplyPackageTests(unittest.TestCase):
                 self.assertLessEqual(len(name), 36)
                 self.assertTrue(0 < len(meta["description"]) <= 1024)
                 self.assertEqual("MIT", meta["license"])
-                self.assertEqual("0.1.0", meta["metadata"]["version"])
+                self.assertEqual(VERSIONS[name], meta["metadata"]["version"])
                 self.assertEqual("draftable", meta["metadata"]["maturity"])
                 for field in ("author", "category", "origin", "homepage", "author-github", "in_scope", "out_of_scope"):
                     self.assertTrue(meta["metadata"][field])
@@ -47,7 +48,7 @@ class DirectApplyPackageTests(unittest.TestCase):
                             self.assertEqual(resource.name, resource.name.lower())
 
     def test_links_dashes_and_json(self):
-        for name in NAMES:
+        for name in VERSIONS:
             package = SKILLS / name
             for source in package.rglob("*.md"):
                 text = source.read_text(encoding="utf-8")
@@ -62,10 +63,10 @@ class DirectApplyPackageTests(unittest.TestCase):
                 json.loads(source.read_text(encoding="utf-8"))
 
     def test_development_cases(self):
-        for name in NAMES:
+        for name in VERSIONS:
             data = json.loads((SKILLS / name / "evals/evals.json").read_text(encoding="utf-8"))
             self.assertEqual(name, data["skill_name"])
-            self.assertEqual("0.1.0", data["skill_version"])
+            self.assertEqual(VERSIONS[name], data["skill_version"])
             self.assertEqual("not-run", data["evaluation_status"])
             self.assertEqual("external-required", data["holdout"]["status"])
             self.assertIs(True, data["holdout"]["holdout_seen"])
@@ -84,7 +85,8 @@ class DirectApplyPackageTests(unittest.TestCase):
         text = (SKILLS / "okhp3-job-application-completion/SKILL.md").read_text(encoding="utf-8")
         for name in ("okhp3-posting-verification", "okhp3-application-answer-bank"):
             self.assertIn(name, text)
-        self.assertTrue((SKILLS / "okhp3-job-application-completion/references/portal-patterns.md").is_file())
+        patterns = SKILLS / "okhp3-job-application-completion/references/portal-patterns.md"
+        self.assertIn("okhp3-shared-application-files", patterns.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
