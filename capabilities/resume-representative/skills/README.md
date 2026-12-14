@@ -2,6 +2,10 @@
 
 ## Application workflow
 
+- [Application capacity](okhp3-application-capacity/SKILL.md) checks one
+  candidate priority against a shared employer limit. On release, recheck
+  file selection across affected drafts with submission proof. On confirmation,
+  resolve any existing tracker warning with status reconciliation.
 - [Saved opportunity triage](okhp3-saved-opportunity-triage/SKILL.md) balances
   listing counts against distinct openings and remaining actions.
 - [Application answer bank](okhp3-application-answer-bank/SKILL.md) maps
