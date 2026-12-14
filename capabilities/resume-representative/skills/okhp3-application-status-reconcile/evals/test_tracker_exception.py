@@ -61,6 +61,12 @@ class TrackerExceptionTests(unittest.TestCase):
         self.row.update(state="verified", milestone="old")
         self.assertEqual(plan(**self.request)["actions"]["board"], "verify_identity")
 
+    def test_newer_tracker_stage_overrides_old_verification(self):
+        self.row.update(state="verified", stage="Interview")
+        report = plan(**self.request)
+        self.assertEqual(report["state"], "reconciling")
+        self.assertEqual(report["actions"]["board"], "reconcile_newer_stage")
+
     def test_ownership_stage_changes_and_missing_guards(self):
         for change, action in [({"owner": "other"}, "handoff"), ({"authorized": False}, "stage_only"),
                                ({"guarded": "false"}, "stage_only"),

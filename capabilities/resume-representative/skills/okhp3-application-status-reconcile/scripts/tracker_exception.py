@@ -12,10 +12,13 @@ def _action(row, key, milestone, actor):
     if row.get("key") != key or row.get("milestone") != milestone:
         return "verify_identity"
     state = row.get("state")
-    if state == "verified":
-        return "unchanged"
     if state == "uncertain":
         return "check_readback"
+    if row.get("kind") == "tracker" and state in ("pending", "verified"):
+        if not _reference(row.get("expected_stage")) or row.get("stage") != row["expected_stage"]:
+            return "reconcile_newer_stage"
+    if state == "verified":
+        return "unchanged"
     if state != "pending":
         return "inspect_destination"
     if row.get("owner") != actor:
@@ -26,8 +29,6 @@ def _action(row, key, milestone, actor):
         return "plan_record_delta"
     if row.get("kind") != "tracker":
         return "inspect_destination"
-    if not _reference(row.get("expected_stage")) or row.get("stage") != row["expected_stage"]:
-        return "reconcile_newer_stage"
     # The tracker already displays the approved target stage.
     return "plan_note_only"
 
