@@ -34,6 +34,13 @@ draftable source with analytical review. See the
 [extraction and review](../../docs/interview-skills-2026-11-09.md) and
 [exact Skillz mirror manifest](../../docs/interview-skills-sync-2026-11-09.json).
 
+Use [application capacity](skills/okhp3-application-capacity/SKILL.md)
+when saved applications compete for a limited number of active submissions.
+Verify affected [draft selections](skills/okhp3-application-submission-proof/references/submission-record.md)
+before any authorized attempt. After confirmation, resolve
+[tracker exceptions](skills/okhp3-application-status-reconcile/references/tracker-exceptions.md)
+even if the displayed stage already matches.
+
 The [application status reconcile skill](skills/okhp3-application-status-reconcile/SKILL.md) covers staged application evidence, tracker coverage, authorized corrections, and owner closeout. It is a companion workflow with analytical evaluation evidence.
 
 The [interview cue-card skill](skills/okhp3-interview-cue-cards/SKILL.md) turns supplied evidence and prior responses into concise, defensible preparation and practice cues. Its evaluation design is not a live benchmark.
