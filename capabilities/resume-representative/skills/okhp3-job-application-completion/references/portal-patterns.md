@@ -36,6 +36,25 @@ belong to the candidate.
 Pick the path that leaves the least to correct, and inspect every parsed field
 against the approved record.
 
+## Dynamic fields
+
+1. Bind repeated rows to stable evidence such as employer, role and interval.
+   Capture the intended value and the controlling question. If identity is
+   ambiguous, resolve it before editing. Row numbers and coordinates can move.
+2. After a change settles, find the labelled control again. Compare the
+   selected option or displayed value with the intended meaning on that row.
+   Check dependent controls and adjacent rows after defaults, imports,
+   reordered entries or conditional sections change. A valid option can
+   still be the wrong one.
+3. Read back material values on the saved page or final review, including
+   dates, current-role flags, education, language, optional choices and
+   attachments. Compare row identities and values, not just row counts.
+   Recheck affected fields after corrections. An omitted field remains
+   unverified unless another supported view confirms it.
+4. If a mismatch persists, preserve the last verified step and return the
+   precise field and next check. Hold dependent actions. Never probe a save
+   by submitting or use an unapproved disclosure as a test value.
+
 ## Saved drafts
 
 - A saved draft is not a submission. It can sit for weeks while the

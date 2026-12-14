@@ -79,3 +79,26 @@ Authorized to work?                    | Yes      | attestation | work-authoriza
 Previously employed by Northwind?      | (blank)  | attestation | none               | ask
 Desired salary                         | (blank)  | compensation | none for this form | candidate types
 ```
+
+## Employment events
+
+For a date claim record the organization, legal employer or client, work
+relationship, role, event, date as supplied, precision (year, month or day),
+source reference, audience and any explicitly superseded claim. Keep two
+compatible events even when their dates differ. A newer payroll record
+cannot by itself supersede a last-worked date.
+
+| Question | Match | Insufficient evidence |
+|---|---|---|
+| When did you start directly? | Direct hire at that employer | First agency assignment or training |
+| When did you last work? | Last active service | Final paycheck or severance end |
+| When did employment end? | Documented employment end for that relationship | Last shift or next job's start minus one day |
+| How long in this role? | Verified intervals in that role under the stated counting rule | Whole employer tenure or overlapping time counted twice |
+| When was the degree awarded? | Conferral | Attendance end or completion of coursework |
+
+Use coarser precision when the field permits it. Never invent a day to fit a
+date picker. If a required date is too precise or the event is ambiguous,
+ask for that fact. A permitted narrative can express the supported interval
+when no exact date is required. Preserve provenance privately, including the
+basis for any correction. In a broader handoff report only the affected
+question and verification need if the underlying detail is restricted.

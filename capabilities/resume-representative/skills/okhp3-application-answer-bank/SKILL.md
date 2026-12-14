@@ -14,7 +14,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.1.0
+  version: 0.2.0
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -64,6 +64,10 @@ résumé claims belongs to `okhp3-career-evidence-canon`.
    answers it, including reworded versions ("Are you willing to relocate?",
    "Can you work from our office in…"). Record the mapping as exact, reworded
    or none.
+   For dates and duration, [match the event](references/answer-bank-schema.md#employment-events)
+   and precision before treating two questions as equivalent. Keep a
+   role-specific exception scoped to that role and action. An exception to a
+   screening limit does not change the default or answer a form question.
 3. **Apply the class rules.** Fill ordinary, constraint and history answers.
    Mark attestation answers as prefilled-for-confirmation. Leave self-id and
    compensation fields for the candidate unless an entry says they approved
@@ -80,7 +84,10 @@ résumé claims belongs to `okhp3-career-evidence-canon`.
 6. **Capture new answers from the candidate.** When the candidate answers a
    new question, store it with source (their message), date, scope (all
    forms, this employer, this kind of role) and class. Do not store their
-   answer to a never-stored item.
+   answer to a never-stored item. On correction, identify affected drafts,
+   duration calculations and documents by source and field. Recheck only
+   dependent answers and approvals. Preserve submitted snapshots and flag
+   any material discrepancy for separate review.
 7. **Verify, then return the mapping.** Before returning, check every
    proposed answer against its entry's class rule and date; fix and re-check
    until none fails. Give the form's questions with the proposed answer, the
@@ -113,7 +120,7 @@ Unanswered: questions for the candidate, in form order
 - [Development cases](evals/evals.json) cover reworded questions, stale
   relocation terms, a portal profile from years earlier, attestation prefill,
   a missing answer and a request to store a government number. Draftable
-  0.1.0 with analytical review only; no live benchmark, unseen holdout or
+  0.2.0 adds date precision and dependent corrections. No live benchmark, unseen holdout or
   native-host acceptance is claimed.
 
 ## About

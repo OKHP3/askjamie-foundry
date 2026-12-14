@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Jamie Hill (OverKill Hill P³)
-  version: 0.3.0
+  version: 0.4.0
   maturity: draftable
   category: career-operations
   origin: okhp3/askjamie-foundry
@@ -80,6 +80,11 @@ tracker schema or credential. Obtain those from the authorized task context.
    employer tenant and persist for years; see
    [portal patterns](references/portal-patterns.md) for sign-in methods, entry
    paths, saved drafts, uploads and handoffs.
+   [Verify dynamic fields](references/portal-patterns.md#dynamic-fields)
+   after selection and again on the saved review. If a draft-only save
+   loses the session, keep the last verified step and mark persistence
+   unknown. Reopen and inspect before re-entry. If submission was possible,
+   follow the uncertain-attempt rule below.
 5. **Submit with a recoverable checkpoint.** Establish one active owner for the
    exact candidate, requisition and route, or a portal-enforced idempotency guard.
    Do not have multiple workers submit the same draft. If exclusive ownership
@@ -131,7 +136,8 @@ work needs authenticated browser/upload capabilities and document rendering.
 If absent, return the prepared artifacts and precise blocker. There is no unseen
 holdout, live ATS integration certification or automatic-activation claim.
 The files in `benchmarks/` review version 0.2.0; 0.3.0 adds portal patterns
-and development cases A9 to A12 without a new benchmark run.
+and development cases A9 to A12. Version 0.4.0 adds dynamic field and
+draft recovery cases A13 and A14. Earlier results are historical.
 
 ## About
 
