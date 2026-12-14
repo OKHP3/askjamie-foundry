@@ -51,7 +51,7 @@ résumé claims belongs to `okhp3-career-evidence-canon`.
 | history | Employers, titles, dates, education as the candidate states them | Use as stored; never smooth gaps or merge roles |
 | compensation | Floor, target, current pay | Hold privately; enter only where the candidate approved that figure for that form |
 | attestation | Work authorization, sponsorship, non-compete, prior employment with the employer, background consent | Prefill only from the candidate's own stated answer; the candidate confirms each one |
-| self-id | Voluntary gender, race, veteran, disability questions | Leave for the candidate; default to their stated choice, which is often decline |
+| self-id | Voluntary gender, race, veteran, disability questions | Leave for the candidate without making a default selection |
 | never-stored | Government ID numbers, bank or card numbers, passwords, verification codes | Do not store; the candidate types them |
 
 ## Procedure
@@ -69,9 +69,9 @@ résumé claims belongs to `okhp3-career-evidence-canon`.
    role-specific exception scoped to that role and action. An exception to a
    screening limit does not change the default or answer a form question.
 3. **Apply the class rules.** Fill ordinary, constraint and history answers.
-   Mark attestation answers as prefilled-for-confirmation. Leave self-id and
-   compensation fields for the candidate unless an entry says they approved
-   that answer for this kind of form.
+   Mark attestation answers as prefilled-for-confirmation. Leave voluntary
+   self-identification to the candidate. Enter compensation only when that
+   figure was approved for that specific form.
 4. **Never infer.** A question with no entry stays blank and goes on the
    candidate's list. Do not derive an answer from a résumé, a profile, a past
    form or a likely guess. Do not round dates, titles or degrees.

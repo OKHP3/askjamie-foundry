@@ -11,7 +11,8 @@ The bank is private to the candidate. Everything below is synthetic.
 | `variants` | Other wordings seen on forms |
 | `answer` | The candidate's answer, in their words |
 | `class` | ordinary, constraint, history, compensation, attestation or self-id |
-| `scope` | all-forms, one employer, or one kind of role |
+| `scope` | All forms, employer, role type or named opening, subject to class limits |
+| `exception` | Covered employer, requisition, form, action, audience, condition and expiry if given. Omit when inapplicable |
 | `source` | Where the candidate said it (message, form they completed, call notes they approved) |
 | `stated_on` | Date the candidate said it |
 | `review_after` | Date after which the agent asks again before using it |

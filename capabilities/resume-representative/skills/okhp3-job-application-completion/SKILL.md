@@ -86,9 +86,9 @@ tracker schema or credential. Obtain those from the authorized task context.
    unknown. Reopen and inspect before re-entry. If submission was possible,
    follow the uncertain-attempt rule below.
 5. **Submit with a recoverable checkpoint.** Establish one active owner for the
-   exact candidate, requisition and route, or a portal-enforced idempotency guard.
-   Do not have multiple workers submit the same draft. If exclusive ownership
-   or a safe guard is unavailable, stage the action and report it pending.
+   exact candidate, requisition and route through an exclusive claim or an
+   explicit single-actor handoff. A portal duplicate guard adds protection
+   but does not assign an actor. If ownership is unresolved, hold Submit.
    Verify the exact account, requisition,
    route, reviewed attachment, application preview, required answers, agreement
    scope and submission authority. Preserve the preview/version when permitted.

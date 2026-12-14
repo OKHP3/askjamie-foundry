@@ -1,5 +1,18 @@
 # Resume Representative skills
 
+## Application workflow
+
+- [Saved opportunity triage](okhp3-saved-opportunity-triage/SKILL.md) balances
+  listing counts against distinct openings and remaining actions.
+- [Application answer bank](okhp3-application-answer-bank/SKILL.md) maps
+  employment events to form questions. [Application action gates](okhp3-application-action-gates/SKILL.md)
+  group decisions while keeping authority specific to each action.
+- [Shared application files](okhp3-shared-application-files/SKILL.md) assesses
+  how a shared default or file change can affect other applications before
+  [completion](okhp3-job-application-completion/SKILL.md). Use
+  [submission proof](okhp3-application-submission-proof/SKILL.md) to verify
+  a particular attempt.
+
 ## Career activity companions
 
 - Use [LinkedIn DM Reconciliation](okhp3-linkedin-dm-reconcile/SKILL.md)
@@ -44,7 +57,7 @@ and user authorization are checked at runtime.
 4. [Coaching Engagement](okhp3-coaching-engagement/SKILL.md) tracks intake,
    source-attributed provider terms and meeting follow-ups.
 
-New source is canonical here and mirrored exactly into Skillz's AskJamie family.
+New career skill source is canonical here and mirrored into Skillz's Career Canon family.
 The review and synchronization records identify versions and evidence limits.
 
 ## Writing a résumé for one opening

@@ -6,7 +6,9 @@ tracker labels as observations. Use the following three checks separately.
 1. For each snapshot, compare the displayed badge with unique visible listing
    keys in the same filter, account and window. Report the signed difference,
    any unkeyed observations and inaccessible pages. A gap is a coverage issue.
-   Equal counts alone cannot establish completeness.
+   Equal counts alone cannot establish completeness. Report investigations of
+   badge gaps, unkeyed rows and unlinked ads separately from linked-role actions.
+   Never mint a listing key from a row number, title or example identifier.
 2. Across snapshots, count distinct listing keys once. Link each to one
    verified candidate, employer and requisition key or leave it unlinked.
    Count new roles on first appearance. A repost or transfer of ownership
