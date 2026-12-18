@@ -1,5 +1,21 @@
 # Resume Representative skills
 
+## Where preparation files belong
+
+For each opening, use [career file routing](okhp3-career-file-routing/SKILL.md)
+before saving. Resolve the candidate's private Role-Specific Résumés home
+and the exact employer and requisition or verified posting. Keep final
+tailored résumés at the role root. File **all role, application and interview
+preparation** in its direct `supporting-details` child. This includes research,
+working drafts, screening notes, call sheets, interactive guides, 30-60-90
+day plans and compensation calculators in every format.
+
+Reuse the folder. Create missing levels only for an authorized save with
+material ready. If identity or access is uncertain, return the work unsaved.
+Verify content and parentage before linking files. Preserve shared masters,
+cross-role records, native drafts and submitted history in place. Read-only
+workflows hand off the destination without writing.
+
 ## Application workflow
 
 - [Application capacity](okhp3-application-capacity/SKILL.md) checks one
@@ -118,7 +134,7 @@ public publication, persistent camera access, or destructive file migration.
   versus implied requirements, the problem the role exists to solve, a screen
   forecast, requirement-to-evidence mapping, gaps, red flags and a fit call.
   Tailoring, screen simulation and interview preparation read the same file.
-  Draftable 0.1.0 with an offline helper and tests; no live benchmark.
+  Draftable 0.2.0 with an offline helper and tests. No live benchmark.
 
 ## Working on one job board
 
@@ -128,20 +144,20 @@ public publication, persistent camera access, or destructive file migration.
   above. Snagajob facts are dated and evidence-labeled; its board calibration
   probes are board-neutral and reusable on any board. Every upload, answer,
   attestation and submit waits for the candidate's yes for that opening.
-  Draftable 0.1.0 with synthetic evals; no live benchmark.
+  Draftable 0.1.1 with synthetic evals. No live benchmark.
 - [Indeed Job Board](okhp3-indeed-job-board/SKILL.md) is a board adapter. It
   routes each Indeed step (profile and preferences, the single résumé file,
   saved searches and alerts, Indeed Apply and My Jobs) to the neutral package
   that owns it and records Indeed's rules and traps, each labeled documented,
   observed or unverified. It also carries a board-neutral saved-search method
   until a shared package owns that step. Every account write, attestation and
-  Submit waits for the candidate's yes. Draftable 0.1.0 with synthetic
+  Submit waits for the candidate's yes. Draftable 0.1.1 with synthetic
   development cases; no live benchmark.
 - [Monster Job Board](okhp3-monster-job-board/SKILL.md) adapts the career
   skills to Monster: which account, résumé visibility, upload format, query
   syntax and missing filters, saved searches and alerts, the three apply paths,
   and what Quick Apply sends. Each platform fact is labeled sourced, observed or
-  unverified with a date. Draftable 0.1.0 with synthetic evals; no live benchmark.
+  unverified with a date. Draftable 0.1.1 with synthetic evals. No live benchmark.
 - [ZipRecruiter Job Board](okhp3-ziprecruiter-job-board/SKILL.md) covers the
   profile, résumé, search and apply lanes on ZipRecruiter: one active résumé
   that every application and the résumé database receive (swap, apply,
@@ -149,7 +165,7 @@ public publication, persistent camera access, or destructive file migration.
   scored off the platform, 1-Click Apply treated as the submission, and
   external applies the platform does not track. Every platform fact carries an
   evidence label. Judgments route to the decoder, triage, résumé, gate, proof
-  and status packages. Draftable 0.1.0; no live-account benchmark.
+  and status packages. Draftable 0.1.1. No live-account benchmark.
 
 ## Direct-apply channel
 
@@ -172,7 +188,7 @@ or brought by a staffing agency.
 [Job Application Completion](okhp3-job-application-completion/SKILL.md) 0.3.0
 adds a portal-patterns reference (per-tenant accounts, sign-in methods, entry
 paths, saved drafts, uploads, handoffs, quick-apply routes) and four cases. The
-three new packages are draftable 0.1.0 with analytical review only; no live
+three packages remain draftable with analytical review only. No live
 benchmark, unseen holdout or native-host acceptance is claimed.
 
 ## Résumé quality layer
@@ -188,6 +204,6 @@ benchmark, unseen holdout or native-host acceptance is claimed.
   impersonating any vendor or gaming a screener.
 
 Targeted Resume and Résumé Generator now call the gate before delivery when a
-ledger exists. All three packages are draftable 0.1.0 with analytical review and
+ledger exists. All three packages remain draftable with analytical review and
 one private field observation (a 196-résumé run on 2026-12-08); no live
 benchmark, unseen holdout or native-host acceptance is claimed.

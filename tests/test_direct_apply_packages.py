@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "capabilities/resume-representative/skills"
 VERSIONS = {
     "okhp3-application-capacity": "0.1.0",
-    "okhp3-posting-verification": "0.1.0",
-    "okhp3-agency-representation-gate": "0.1.0",
-    "okhp3-application-answer-bank": "0.2.0",
+    "okhp3-posting-verification": "0.1.1",
+    "okhp3-agency-representation-gate": "0.1.1",
+    "okhp3-application-answer-bank": "0.2.1",
     "okhp3-shared-application-files": "0.1.0",
 }
 LICENSE_SOURCE = SKILLS / "okhp3-job-description-decoder/LICENSE.md"

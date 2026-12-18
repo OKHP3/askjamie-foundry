@@ -34,6 +34,23 @@ def run(*args):
 
 
 class StampCopiesTest(unittest.TestCase):
+    @unittest.skipUnless(HAVE_DOCX, "python-docx unavailable")
+    def test_builder_requires_an_explicit_fresh_destination(self):
+        with tempfile.TemporaryDirectory() as folder:
+            cmd = [sys.executable, BUILDER]
+            result = subprocess.run(cmd, cwd=folder, capture_output=True)
+            self.assertEqual(2, result.returncode)
+            self.assertEqual([], os.listdir(folder))
+            child = os.path.join(folder, "supporting-details")
+            os.mkdir(child)
+            target = build_template(child)
+            with open(target, "wb") as draft:
+                draft.write(b"reviewed")
+            result = subprocess.run(cmd + ["--out", target], cwd=folder, capture_output=True)
+            self.assertNotEqual(0, result.returncode)
+            with open(target, "rb") as draft:
+                self.assertEqual(b"reviewed", draft.read())
+
     def test_copies_match_the_canonical_skill(self):
         for skill in COPIES:
             for rel in ("scripts/resume_stamp.py", "references/stamp.md"):
