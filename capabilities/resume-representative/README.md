@@ -48,7 +48,7 @@ The [interview cue-card skill](skills/okhp3-interview-cue-cards/SKILL.md) turns 
 The [application submission proof skill](skills/okhp3-application-submission-proof/SKILL.md)
 checks the exact role and final attachment, then verifies the immediate receipt.
 
-The [interview follow-up draft skill](skills/okhp3-interview-follow-up-draft/SKILL.md) defines a portable procedure for candidate thank-yous and next-step emails. It is a source-only integration candidate with host behavior untested.
+The [interview follow-up draft skill](skills/okhp3-interview-follow-up-draft/SKILL.md) covers short notes, next-step inquiries and [detailed thank-yous](skills/okhp3-interview-follow-up-draft/references/detailed-thank-you.md) connecting a takeaway to work the candidate can show and a benefit the team could test. It remains a source-only candidate with native host behavior untested.
 
 The [career workflow skill map](docs/career-workflow-skills.md) explains the
 reusable methods, existing package owners and evidence limits.
