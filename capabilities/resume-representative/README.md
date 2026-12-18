@@ -26,6 +26,10 @@ alert specs and turns alerts into verified leads; and
 Easy Apply versus company-site applies. Draftable source with synthetic cases;
 see [the release note](docs/linkedin-job-search-skills-2026-12-12.md).
 
+[Preparation filing](skills/okhp3-career-file-routing/references/filing-contract.md)
+keeps all new role, application and interview prep in the matching role's
+`supporting-details` subfolder. The final tailored résumé stays one level up.
+
 The [interview evidence map](skills/okhp3-interview-evidence-map/SKILL.md)
 connects a specific role to defensible stories, public-work evidence and honest
 gaps. The [interview questions skill](skills/okhp3-interview-questions/SKILL.md)

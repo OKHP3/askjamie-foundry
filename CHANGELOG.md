@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-18 Career preparation filing
+
+- Route new role, application and interview preparation to the verified
+  role-specific résumé folder's direct `supporting-details` child. Keep final
+  résumés at the role root and existing records in place.
+- Require a verified role directory and fresh JSON filename for decoder
+  file output. The template builder now requires an explicit, unused output
+  path. See the [filing contract](capabilities/resume-representative/skills/okhp3-career-file-routing/references/filing-contract.md)
+  for examples and permission boundaries.
+
 ## 2026-12-12 ADR-0005 Custom GPT embedding boundary
 
 - Add `docs/adr/0005-custom-gpt-embedding-boundary.md`, preserved from a
