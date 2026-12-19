@@ -100,7 +100,7 @@ COUNT_NOUNS = (r"(?:apps?|applications?|models?|agents?|skills?|posts?|articles?
 TIME_UNIT = (r"(?:seconds?|minutes?|hours?|days?|weeks?|months?|quarters?|"
              r"years?|decades?|hrs?|mos?|yrs?)")
 SCALE = r"(?:hundred|thousand|million|billion|trillion)"
-COUNT_MODIFIER = rf"(?!{TIME_UNIT}\s|{SCALE}\b)[a-z][\w+-]*\s+"
+COUNT_MODIFIER = rf"(?!(?:{TIME_UNIT}|{SCALE})\s)[a-z][\w+-]*\s+"
 # Capture a leading scale or tens word so "six hundred and five users" cannot
 # contribute the trailing five as a separate count.
 COMPOUND_PREFIX = rf"(?:{SCALE}(?:\s+and)?|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)"
