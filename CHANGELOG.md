@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-18 Résumé truth and pairing checks
+
+- Lessons from one multi-version tailoring session, written as general rules
+  with fictional examples. An outcome stated without an actor no longer gets
+  one in a draft, inferred claims stay out, and a draft with open claims is not
+  called ready to send (`okhp3-targeted-resume` 1.3.0, with a best-of merge
+  procedure and an Actor field in the mapping matrix).
+- `resume-evidence-reconciliation` 1.1.0 adds a `widen` disposition for
+  understatement, a multi-version review note and a
+  [high-risk claim classes](capabilities/resume-representative/skills/resume-evidence-reconciliation/references/high-risk-claims.md)
+  reference.
+- `okhp3-resume-quality-gate` 0.3.0 (scorer 2026-12-18.1) checks small counts
+  of named things ("six models", "an eight-part series"), reports open claims
+  beside the grade and lists ownership and understatement among what a score
+  cannot see. `okhp3-resume-corpus-perfection` 0.2.3 carries the same scorer.
+- `okhp3-interview-follow-up-draft` 1.2.0 adds a
+  [paired-attachment check](capabilities/resume-representative/skills/okhp3-interview-follow-up-draft/references/paired-attachment-check.md)
+  and keeps quoted history when a connector replaces a draft body.
+  `okhp3-career-evidence-canon` 1.1.0 lists artifacts that repeat corrected
+  wording. Resume Representative's cover letters follow the same pairing rule.
+
 ## 2026-12-18 Career preparation filing
 
 - Route new role, application and interview preparation to the verified
