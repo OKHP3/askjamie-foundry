@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 Enterprise Sleuth audit closeout
+
+- Add a [historical closeout](docs/closeouts/2026-12-24-enterprise-sleuth-bfs-audit-closeout.md)
+  for the July audit of the Builders FirstSource variant, and state on its
+  family page that the exploration is not affiliated with or endorsed by
+  Builders FirstSource.
+
 ## 2026-12-18 Résumé truth and pairing checks
 
 - Lessons from one multi-version tailoring session, written as general rules
