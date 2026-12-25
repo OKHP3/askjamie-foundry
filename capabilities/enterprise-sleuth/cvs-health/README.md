@@ -2,6 +2,8 @@
 
 [Family index](../README.md)
 
+The project is independent and is not affiliated with or endorsed by CVS Health.
+
 ## Transferred repository
 
 478 of 478 tracked files from the source main branch are here.
