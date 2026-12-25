@@ -2,6 +2,8 @@
 
 [Family index](../README.md)
 
+Off-hours exploration. Not affiliated with or endorsed by Builders FirstSource.
+
 ## Transferred repository
 
 478 of 478 tracked files from the source main branch are here.
