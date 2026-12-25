@@ -20,6 +20,10 @@ The owner identified 16 GPTs derived from [OKHP³ BrandGuard™ by AskJamie™](
 - [SCHEELS](scheels/README.md)
 - [Mathews Archery](mathews-archery/README.md)
 
+## Knowledge file versions
+
+Where a folder holds both `v01a` and `v01d` knowledge files, `v01d` is canonical and `v01a` is retained as history (owner decision, 2026-12-25). SCHEELS holds only `v01a`, so use that there. Older guides under `origin/` that call this unresolved are preserved as written. Builders FirstSource uses its own `v02.0` files. [Evidence and limits](discount-tire/docs/knowledge-status.md)
+
 ## Transferred repository
 
 463 of 463 tracked files from the source main branch are here.

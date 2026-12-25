@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25 BrandGuard knowledge decisions
+
+- Record two owner decisions: `v01d` knowledge files are canonical across
+  BrandGuard with `v01a` kept as history, and Discount Tire stays an archived
+  prototype. See the [BrandGuard index](capabilities/brandguard/README.md).
+
 ## 2026-12-24 Discount Tire knowledge status
 
 - Record that the archived Discount Tire GPT and plugin carry general
