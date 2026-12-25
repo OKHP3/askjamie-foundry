@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 Discount Tire knowledge status
+
+- Record that the archived Discount Tire GPT and plugin carry general
+  BrandGuard instructions and none of the 68 preserved knowledge files.
+  Compare the `v01a` and `v01d` sets and list the two open owner decisions in
+  [knowledge-status.md](capabilities/brandguard/discount-tire/docs/knowledge-status.md).
+  
 ## 2026-12-24 Enterprise Sleuth audit closeout
 
 - Add a [historical closeout](docs/closeouts/2026-12-24-enterprise-sleuth-bfs-audit-closeout.md)
