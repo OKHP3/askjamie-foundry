@@ -5,20 +5,27 @@ Checked 2026-12-24 against main `a4b5002`. Source: a July 2026 repository audit 
 [`capabilities/enterprise-sleuth/builders-firstsource`](../../capabilities/enterprise-sleuth/builders-firstsource/README.md).
 This is a summary, not a transcript.
 
-## Verdict then
+## Two July audits
+
+This record covers a Claude Cowork review that edited nothing. A separate Mac-hosted audit task
+made the `AGENTS.md` patch (`b1b785c`) and reported JSON, ZIP and diff checks. Its
+[preserved closeout](../../capabilities/enterprise-sleuth/builders-firstsource/origin/repository/docs/thread-closeouts/019f95e4-49ad-7013-9957-a0bf712e7b0b/audit-closeout.md)
+is the record for that work.
+
+## Verdict of this review
 
 Purpose clear: an experimental export of a Microsoft 365 Copilot declarative agent.
-Described integrations are not proof of live connections. No files were edited by this audit.
+Described integrations are not proof of live connections.
 
 ## Status of what it flagged
 
 | Item | Status |
 | --- | --- |
-| Pending `AGENTS.md` patch | Committed as `b1b785c`, per the repository's own audit closeout |
+| Uncommitted `AGENTS.md` patch from the Mac audit | Committed as `b1b785c` |
 | Manifest and agent filename case mismatch | Resolved: `declarativeAgent_0.json` |
 | Two ZIP exports | Were one identical blob; one copy remains under `exports/` |
 | Ownership, export procedure, supported environments, branch policy | Still not documented |
 
 ## Limits
 
-The audit ran no validation commands from the guide. No build, deployment or integration test was run.
+This review ran no validation commands from the guide. No build, deployment or integration test was run.
