@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # Claude guidance
 
 Read [AGENTS.md](AGENTS.md), the canonical repository instructions, and
