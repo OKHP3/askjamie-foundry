@@ -15,7 +15,7 @@ The archived Coca-Cola, SCHEELS and Mathews Archery GPTs show the same single-PN
 - The DOCX files record creation dates of 2026-01-02 for `v01a` and 2026-01-10 for `v01d`.
 - Nine archived BrandGuard GPTs across eight brands attach `v01d` files. None attach `v01a`.
 - The two sets are separate drafts. Neither contains the other, so keep both.
-- No owner decision declares either set canonical. `v01d` is the stronger candidate on this evidence.
+- The owner declared `v01d` canonical on 2026-12-25. See the decisions below.
 
 | Key | Topic | v01a words | v01d words | Identical paragraphs |
 | --- | --- | ---: | ---: | ---: |
@@ -39,7 +39,9 @@ The archived Coca-Cola, SCHEELS and Mathews Archery GPTs show the same single-PN
 
 Counts come from the text of each DOCX body. Identical paragraphs are distinct non-empty paragraphs that match exactly.
 
-## Open owner decisions
+## Owner decisions, 2026-12-25
 
-1. Build a Discount Tire assistant with its own instructions, or keep this as an archived prototype.
-2. Declare `v01d` canonical for the BrandGuard family, with `v01a` retained as history.
+1. This stays an archived prototype. No Discount Tire assistant is planned.
+2. `v01d` is canonical for the BrandGuard family. `v01a` is retained as history.
+
+Canonical means the version to use first. It does not mean the facts were checked.
