@@ -6,13 +6,14 @@
   BrandGuard instructions and none of the 68 preserved knowledge files.
   Compare the `v01a` and `v01d` sets and list the two open owner decisions in
   [knowledge-status.md](capabilities/brandguard/discount-tire/docs/knowledge-status.md).
-  
+
 ## 2026-12-24 Enterprise Sleuth audit closeout
 
 - Add a [historical closeout](docs/closeouts/2026-12-24-enterprise-sleuth-bfs-audit-closeout.md)
   for the July audit of the Builders FirstSource variant, and state on its
   family page that the exploration is not affiliated with or endorsed by
   Builders FirstSource.
+- State the matching non-affiliation on the CVS Health family page.
 
 ## 2026-12-18 Résumé truth and pairing checks
 
