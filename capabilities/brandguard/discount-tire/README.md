@@ -8,7 +8,7 @@
 
 ## Knowledge status
 
-[The 68 knowledge files are not attached to the GPT or plugin. See the version comparison and open decisions.](docs/knowledge-status.md)
+[The 68 knowledge files are not attached to the GPT or plugin. See the version comparison and owner decisions.](docs/knowledge-status.md)
 
 ## Transferred repository
 
