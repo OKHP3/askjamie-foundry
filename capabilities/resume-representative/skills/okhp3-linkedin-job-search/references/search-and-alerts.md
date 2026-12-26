@@ -82,7 +82,9 @@ assessment of an individual job.
 
 ## Proposed alert
 
-Give each family and geography a name, query, supported filters, cadence,
+Propose one alert per title family. Show distinct geographic variants
+when one set of filters cannot cover the scope. Name each proposed alert
+and specify the query, supported filters, cadence,
 channel, manual screens and approval state. A synthetic example is
 **Remote process design**, `Remote business architect leading ERP redesign
 in Canada`, Remote, full-time, weekly email, with province, travel and

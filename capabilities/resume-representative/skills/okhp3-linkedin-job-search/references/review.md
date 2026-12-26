@@ -87,6 +87,13 @@ further review was unnecessary.
 
 ## Decision and write
 
+Verify identity first. If the listing is ambiguous, hold it. For a verified
+opening, apply the first applicable row. An independent confirmed hard
+failure is decisive even when a different condition remains unknown.
+For example, use the current employer's applicable regional base cap over
+a national incentive-inclusive figure. Hold when the conflict affects the
+decisive fact itself and cannot be resolved.
+
 | Evidence | Decision |
 |---|---|
 | Already tracked ID, verified repost or confirmed closure | Identify and skip. Preserve the earlier record. |
@@ -95,8 +102,10 @@ further review was unnecessary.
 | New and viable, with supported strengths and tolerable gaps | Recommend saving. Flag conditional items only where candidate policy explicitly permits, such as undisclosed pay or LinkedIn-only evidence. |
 
 With no save authority, stop at a recommendation. When authorized, recheck
-the job ID, header, live Saved state and latest tracker before acting. If
-already saved, never toggle it off. Save once and confirm the same ID in
+the job ID, header, material terms, live Saved state, latest tracker and
+current instructions before acting. If terms or authorization changed,
+pause the write and reassess under the new conditions. Never toggle off
+an existing save. Save once and confirm the same ID in
 Saved or by a fresh read of its saved state. If uncertain, recheck before
 any retry. Never count an unverified change as a successful save.
 
