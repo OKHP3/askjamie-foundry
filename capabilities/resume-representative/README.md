@@ -16,15 +16,15 @@ reconciles email alerts with incoming and outgoing messages before deciding
 which request remains open. It is an exact portable mirror of the Skillz core,
 with analytical review only. See [routing and synchronization](docs/linkedin-dm-reconcile.md).
 
-LinkedIn-specific job-search work has three packages that route to the
-shared skills rather than repeating them:
-[candidate profile](skills/okhp3-linkedin-candidate-profile/SKILL.md) lines up
-criteria, profile and master résumés;
-[job search](skills/okhp3-linkedin-job-search/SKILL.md) builds searches and
-alert specs and turns alerts into verified leads; and
-[application route](skills/okhp3-linkedin-application-route/SKILL.md) handles
-Easy Apply versus company-site applies. Draftable source with synthetic cases;
-see [the release note](docs/linkedin-job-search-skills-2026-12-12.md).
+Three packages share the LinkedIn workflow.
+[Candidate profile](skills/okhp3-linkedin-candidate-profile/SKILL.md) aligns
+criteria, profile and master résumés.
+[Job search](skills/okhp3-linkedin-job-search/SKILL.md) screens leads from
+alerts and supervised searches, checks Premium evidence and uses candidate
+feedback to refine the next search.
+[Application route](skills/okhp3-linkedin-application-route/SKILL.md) handles
+Easy Apply and employer sites. See the
+[original release note](docs/linkedin-job-search-skills-2026-12-12.md).
 
 [Preparation filing](skills/okhp3-career-file-routing/references/filing-contract.md)
 keeps all new role, application and interview prep in the matching role's

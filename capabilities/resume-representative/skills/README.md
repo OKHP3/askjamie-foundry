@@ -57,9 +57,9 @@ and user authorization are checked at runtime.
 1. [LinkedIn Candidate Profile](okhp3-linkedin-candidate-profile/SKILL.md)
    aligns search criteria, the profile and master résumés, and returns a
    field-level change list for approval.
-2. [LinkedIn Job Search](okhp3-linkedin-job-search/SKILL.md) writes search and
-   alert specs and turns alert emails into a deduplicated, source-verified
-   lead list keyed by job ID. Rank with saved-opportunity triage.
+2. [LinkedIn Job Search](okhp3-linkedin-job-search/SKILL.md) designs searches
+   and alerts, checks individual jobs and Premium insights, verifies authorized
+   saves and measures what each pass adds. Rank with saved-opportunity triage.
 3. [LinkedIn Application Route](okhp3-linkedin-application-route/SKILL.md)
    classifies Easy Apply versus company-site applies, stops at the review
    screen, and reads LinkedIn's Applied label correctly. Gates, completion and
